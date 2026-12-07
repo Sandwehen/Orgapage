@@ -126,7 +126,46 @@
   .flist .more{color:var(--dim);font-size:12.5px;padding-left:21px}
 
   /* Zuletzt */
-  .recent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:-14px}
+  .recent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+  /* Zweite Reihe: links Zuletzt und Apps, rechts Erinnerungen */
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:start;margin-top:-10px}
+  .row2-l{display:flex;flex-direction:column;gap:30px;min-width:0}
+  .row2.notodo{grid-template-columns:minmax(0,1fr)}
+  @media (max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}.todo{order:2}}
+
+  /* Erinnerungen */
+  .todo{position:relative;padding:18px 18px 10px;border-radius:26px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);display:flex;flex-direction:column}
+  .todo-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .todo-h .ti{width:30px;height:30px;border-radius:50%;background:var(--focus);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+  .todo-h b{flex:1;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .todo-h .cnt{font-family:var(--display);font-size:28px;font-weight:700;color:var(--focus);font-variant-numeric:tabular-nums;line-height:1}
+  .tlist{display:flex;flex-direction:column;max-height:312px;overflow:auto;margin:0 -6px;padding:0 6px}
+  .trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;padding:9px 0;border-bottom:1px solid var(--hair);max-height:140px;transition:opacity .3s ease,max-height .35s ease,padding .35s ease,border-color .35s}
+  .trow:last-child{border-bottom-color:transparent}
+  .tchk{width:22px;height:22px;border-radius:50%;border:1.8px solid var(--dim);background:none;cursor:pointer;display:grid;place-items:center;margin-top:1px;padding:0;color:transparent;font-size:13px;transition:background .2s,border-color .2s,transform .15s}
+  .tchk:hover{border-color:var(--focus)}
+  .tchk:active{transform:scale(.88)}
+  .tchk svg.i{stroke-width:2.6}
+  .trow.done .tchk{background:var(--focus);border-color:var(--focus);color:#fff}
+  .trow.done .ttx{color:var(--muted)}
+  .trow.gone{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-bottom-color:transparent;overflow:hidden}
+  .ttx{font-size:14.5px;line-height:1.38;outline:none;border-radius:6px;overflow-wrap:anywhere;cursor:text;padding:0 2px;margin:0 -2px}
+  .ttx:focus{background:var(--row)}
+  .tdate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .tdate.today{color:var(--focus)}
+  .tdate.late{color:var(--danger)}
+  .tempty{font-size:14px;color:var(--muted);padding:12px 0 14px;display:flex;align-items:center;gap:8px}
+  .tadd{display:flex;align-items:center;gap:10px;padding:10px 0 6px;border-top:1px solid var(--hair);margin-top:2px}
+  .tadd .plus{width:22px;height:22px;border-radius:50%;background:var(--focus);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+  .tadd input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:14.5px;color:var(--ink);outline:none;padding:4px 0}
+  .tadd input::placeholder{color:var(--muted)}
+  .tdbtn{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--hair);background:var(--row);color:var(--muted);font-size:12.5px;cursor:pointer;white-space:nowrap}
+  .tdbtn.set{color:var(--focus);border-color:color-mix(in srgb,var(--focus) 40%,transparent)}
+  .tdmenu{position:absolute;right:14px;bottom:52px;z-index:5;min-width:170px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--hair);box-shadow:var(--shadow)}
+  .tdmenu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:9px;background:none;font-size:14px;cursor:pointer}
+  .tdmenu button:hover{background:var(--row-hover)}
+  .tundo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:8px 12px;border-radius:12px;background:var(--row);margin:4px 0 6px}
+  .tundo button{border:0;background:none;color:var(--focus);font-weight:600;font-size:13px;cursor:pointer;padding:0}
   .recent > span{color:var(--dim);font-weight:500;margin-right:4px}
   .recent a{padding:7px 14px;border-radius:999px;background:var(--field);border:1px solid var(--hair)}
   .recent a:hover{background:var(--row-hover)}
@@ -330,12 +369,32 @@
     </div>
   </header>
 
-  <nav class="recent blk" id="recentBlk" aria-label="Zuletzt geöffnet"></nav>
-
-  <section aria-labelledby="appsLbl">
-    <h2 class="lbl" id="appsLbl">Apps und Favoriten</h2>
-    <div class="apps" id="apps"></div>
-  </section>
+  <div class="row2" id="row2">
+    <div class="row2-l">
+      <nav class="recent blk" id="recentBlk" aria-label="Zuletzt geöffnet"></nav>
+      <section aria-labelledby="appsLbl">
+        <h2 class="lbl" id="appsLbl">Apps und Favoriten</h2>
+        <div class="apps" id="apps"></div>
+      </section>
+    </div>
+    <section class="todo blk" id="todoBlk" aria-labelledby="todoLbl">
+      <button class="rm" type="button" data-rm="todo" aria-label="Erinnerungen ausblenden">−</button>
+      <div class="todo-h"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><b id="todoLbl">Erinnerungen</b><span class="cnt" id="tCount">0</span></div>
+      <div class="tlist" id="tList"></div>
+      <div class="tundo" id="tUndo" hidden><span id="tUndoTxt">Erledigt</span><button type="button" id="tUndoBtn">Rückgängig</button></div>
+      <div class="tadd">
+        <span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <input id="tIn" type="text" maxlength="200" placeholder="Neue Erinnerung" autocomplete="off" aria-label="Neue Erinnerung">
+        <button class="tdbtn" id="tDateBtn" type="button" aria-haspopup="menu" title="Datum (freiwillig)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="tDateLbl">Datum</span></button>
+      </div>
+      <div class="tdmenu" id="tDateMenu" role="menu" hidden>
+        <button type="button" data-tdate="0">Heute</button>
+        <button type="button" data-tdate="1">Morgen</button>
+        <button type="button" data-tdate="7">In einer Woche</button>
+        <button type="button" data-tdate="">Ohne Datum</button>
+      </div>
+    </section>
+  </div>
 
   <section aria-labelledby="foldLbl">
     <h2 class="lbl" id="foldLbl">Fächer</h2>
@@ -431,6 +490,7 @@ const P = {
   sport:'<circle cx="12" cy="12" r="8"/><path d="M12 4c-3.2 3-3.2 13 0 16M12 4c3.2 3 3.2 13 0 16M4 12h16"/>',
   werkzeuge:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   play:'<path d="M8.5 6v12l10-6z"/>',
+  check:'<path d="M6 12.5l4 4 8-9"/>',
   doc:'<path d="M7.5 3.5H14l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V4a.5.5 0 0 1 .5-.5zM14 3.5v4h4M10 12h5M10 15.5h5"/>',
   design:'<circle cx="8" cy="8" r="3.5"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.5"/><path d="M4.5 19.5 8 13.5l3.5 6z"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -529,6 +589,16 @@ const baseSubject = id => (entries.edits[id] && entries.edits[id].s) || (BASE.fi
 const normIds = list => [...new Set(list.map(x=>byId[x] ? x : ((ITEMS.find(i=>i.t===x)||{}).id || x)))];
 
 let favs = normIds(load("lh-favs")), recent = normIds(load("lh-recent"));
+/* Erinnerungen: offene Punkte, erledigte verschwinden */
+function cleanTodos(v){
+  if(!Array.isArray(v)) return null;
+  return v.slice(0,300).map(o=>{
+    if(!o || typeof o !== "object" || typeof o.t !== "string" || !o.t.trim()) return null;
+    return {id: typeof o.id==="string" && /^t-[a-z0-9]+$/i.test(o.id) ? o.id : "t-"+Math.random().toString(36).slice(2,10),
+      t:o.t.trim().slice(0,200), d: typeof o.d==="string" && /^\d{4}-\d{2}-\d{2}$/.test(o.d) ? o.d : ""};
+  }).filter(Boolean);
+}
+let todos = cleanTodos(loadObj("lh-todos")) || [];
 const items = ids => ids.map(id=>byId[id]).filter(Boolean);
 
 function rowHTML(it, withSubject){
@@ -582,8 +652,96 @@ function renderHome(){
   $("recentBlk").innerHTML = `${rm("recent")}<span>${recLabel}</span>` + rec.map(it=>
     `<a draggable="false" href="${it.u?esc(it.u):"#"+it.s}" ${it.u?'target="_blank" rel="noopener"':""} data-open="${it.id}">${esc(it.t)}</a>`).join("");
   renderTray();
+  renderTodo();
   tick();
 }
+
+/* Erinnerungen */
+const pad2 = n => String(n).padStart(2,"0");
+const isoDay = d => d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const dayPlus = n => { const d = new Date(); d.setDate(d.getDate()+n); return isoDay(d); };
+function dateLabel(iso){
+  if(!iso) return null;
+  const today = isoDay(new Date());
+  const d = new Date(iso+"T12:00:00");
+  const nice = d.toLocaleDateString("de-DE",{weekday:"short", day:"numeric", month:"short"});
+  if(iso === today) return {t:"Heute", c:"today"};
+  if(iso === dayPlus(1)) return {t:"Morgen", c:""};
+  if(iso < today) return {t:"Überfällig · " + nice, c:"late"};
+  return {t:nice, c:""};
+}
+let todoDate = "", undoItem = null, undoTimer = 0;
+const sortedTodos = () => [...todos.filter(t=>t.d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0), ...todos.filter(t=>!t.d)];
+function renderTodo(){
+  const on = !hiddenW.includes("todo");
+  $("todoBlk").hidden = !on; $("row2").classList.toggle("notodo", !on);
+  if(!on) return;
+  $("tCount").textContent = todos.length;
+  const list = $("tList");
+  if(list.contains(document.activeElement)) return; // nicht stören, während ein Text bearbeitet wird
+  list.innerHTML = todos.length ? sortedTodos().map(t=>{
+    const dl = dateLabel(t.d);
+    return `<div class="trow" data-tid="${t.id}"><button class="tchk" type="button" data-tdone="${t.id}" aria-label="Als erledigt markieren: ${esc(t.t)}">${ico("check")}</button>
+      <div><div class="ttx" contenteditable="plaintext-only" spellcheck="false" data-tedit="${t.id}">${esc(t.t)}</div>${dl?`<span class="tdate ${dl.c}">${esc(dl.t)}</span>`:""}</div></div>`;
+  }).join("") : `<div class="tempty">Alles erledigt. Neue Punkte trägst du unten ein.</div>`;
+}
+function saveTodos(){ save("lh-todos", todos); }
+function addTodo(){
+  const v = $("tIn").value.trim().slice(0,200); if(!v) return;
+  todos.push({id:"t-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), t:v, d:todoDate});
+  $("tIn").value = ""; setTodoDate("");
+  saveTodos(); renderTodo();
+  const l = $("tList"); l.scrollTop = l.scrollHeight;
+}
+function setTodoDate(v){
+  todoDate = v;
+  const dl = dateLabel(v);
+  $("tDateLbl").textContent = dl ? dl.t : "Datum";
+  $("tDateBtn").classList.toggle("set", !!v);
+}
+function completeTodo(id){
+  const row = $("tList").querySelector(`[data-tid="${id}"]`); if(!row || row.classList.contains("done")) return;
+  row.classList.add("done");
+  setTimeout(()=>row.classList.add("gone"), 650);
+  setTimeout(()=>{
+    const i = todos.findIndex(t=>t.id===id); if(i<0) return;
+    undoItem = {item:todos[i], i};
+    todos.splice(i,1); saveTodos(); renderTodo();
+    $("tUndoTxt").textContent = "Erledigt: " + (undoItem.item.t.length > 28 ? undoItem.item.t.slice(0,28) + "…" : undoItem.item.t);
+    $("tUndo").hidden = false;
+    clearTimeout(undoTimer); undoTimer = setTimeout(()=>{ $("tUndo").hidden = true; undoItem = null; }, 6000);
+  }, 1000);
+}
+$("tIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); addTodo(); } });
+$("tDateBtn").addEventListener("click", e=>{ e.stopPropagation(); $("tDateMenu").hidden = !$("tDateMenu").hidden; });
+$("tDateMenu").addEventListener("click", e=>{
+  const b = e.target.closest("[data-tdate]"); if(!b) return;
+  setTodoDate(b.dataset.tdate === "" ? "" : dayPlus(+b.dataset.tdate));
+  $("tDateMenu").hidden = true; $("tIn").focus();
+});
+document.addEventListener("click", e=>{ if(!e.target.closest("#tDateMenu, #tDateBtn")) $("tDateMenu").hidden = true; });
+$("tUndoBtn").addEventListener("click", ()=>{
+  if(!undoItem) return;
+  todos.splice(Math.min(undoItem.i, todos.length), 0, undoItem.item);
+  undoItem = null; $("tUndo").hidden = true; clearTimeout(undoTimer);
+  saveTodos(); renderTodo();
+});
+$("tList").addEventListener("click", e=>{
+  const b = e.target.closest("[data-tdone]"); if(b && !editing) completeTodo(b.dataset.tdone);
+});
+$("tList").addEventListener("keydown", e=>{
+  const t = e.target.closest("[data-tedit]"); if(!t) return;
+  if(e.key==="Enter"){ e.preventDefault(); t.blur(); }
+  if(e.key==="Escape"){ const it = todos.find(x=>x.id===t.dataset.tedit); if(it) t.textContent = it.t; t.blur(); }
+});
+$("tList").addEventListener("focusout", e=>{
+  const t = e.target.closest("[data-tedit]"); if(!t) return;
+  const it = todos.find(x=>x.id===t.dataset.tedit); if(!it) return;
+  const v = t.textContent.replace(/\s+/g," ").trim().slice(0,200);
+  if(!v){ todos = todos.filter(x=>x!==it); saveTodos(); setTimeout(renderTodo); return; }
+  if(v !== it.t){ it.t = v; saveTodos(); }
+  setTimeout(renderTodo);
+});
 
 /* Hell und dunkel, gemerkt pro Gerät */
 function applyTheme(t){
@@ -604,9 +762,9 @@ $("themeBtn").addEventListener("click", ()=>{
 });
 
 /* Kacheln verschieben und entfernen */
-const WNAME = {greet:"Begrüßung", clock:"Uhr", recent:"Zuletzt-Leiste"};
+const WNAME = {greet:"Begrüßung", clock:"Uhr", recent:"Zuletzt-Leiste", todo:"Erinnerungen"};
 SUBJECTS.forEach(s=>WNAME[s.id]=s.name);
-const DEFAULT_ORDER = ["greet","clock","recent","wat","mathe","englisch","deutsch","sport","werkzeuge"];
+const DEFAULT_ORDER = ["greet","clock","recent","todo","wat","mathe","englisch","deutsch","sport","werkzeuge"];
 let order = load("lh-order").filter(w=>DEFAULT_ORDER.includes(w));
 DEFAULT_ORDER.forEach(w=>{ if(!order.includes(w)) order.push(w); });
 let hiddenW = load("lh-hidden").filter(w=>DEFAULT_ORDER.includes(w));
@@ -915,12 +1073,12 @@ let uid = null, who = "", dirty = false, writing = false, writeTimer = 0, lastRe
 const SYNC_TEXT = {on:"Synchronisiert", loading:"Verbinde …", local:"Nicht angemeldet",
   stale:"Speicher nicht erreichbar, Stand evtl. veraltet", error:"Änderung noch nicht gespeichert", setup:"Einrichtung fehlt"};
 function setSync(s){ $("sync").dataset.state = s; $("syncText").textContent = SYNC_TEXT[s]; }
-const prefs = () => ({v:1, favs, recent, order, hidden:hiddenW, entries});
-const LOCAL_KEYS = ["lh-favs","lh-recent","lh-order","lh-hidden","lh-entries","lh-uid"];
-function storeAll(){ store("lh-favs", favs); store("lh-recent", recent); store("lh-order", order); store("lh-hidden", hiddenW); store("lh-entries", entries); }
+const prefs = () => ({v:1, favs, recent, order, hidden:hiddenW, entries, todos});
+const LOCAL_KEYS = ["lh-favs","lh-recent","lh-order","lh-hidden","lh-entries","lh-todos","lh-uid"];
+function storeAll(){ store("lh-favs", favs); store("lh-recent", recent); store("lh-order", order); store("lh-hidden", hiddenW); store("lh-entries", entries); store("lh-todos", todos); }
 function clearLocal(){
   try{ LOCAL_KEYS.forEach(k=>localStorage.removeItem(k)); }catch(e){}
-  entries = {custom:[], edits:{}, removed:[]}; favs = []; recent = []; order = [...DEFAULT_ORDER]; hiddenW = [];
+  entries = {custom:[], edits:{}, removed:[]}; favs = []; recent = []; order = [...DEFAULT_ORDER]; hiddenW = []; todos = [];
   rebuild();
 }
 // Übernimmt einen Stand aus Supabase oder aus einem Export
@@ -932,6 +1090,7 @@ function applyData(d, force){
   if(en){ entries = en; rebuild(); }
   const migrated = en ? migrateApps() : false;
   favs = normIds(strList(d.favs) || favs); recent = normIds(strList(d.recent) || recent);
+  const td = cleanTodos(d.todos); if(td) todos = td;
   hiddenW = strList(d.hidden, DEFAULT_ORDER) || hiddenW;
   const o = strList(d.order, DEFAULT_ORDER);
   if(o){ order = [...new Set(o)]; DEFAULT_ORDER.forEach(w=>{ if(!order.includes(w)) order.push(w); }); }
