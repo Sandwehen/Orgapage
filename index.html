@@ -383,9 +383,14 @@ const KIND1 = {play:"Interaktiv", doc:"Dokument", design:"Design", link:"Link"};
 const A = "https://claude.ai/artifact/";
 
 /* Alle Einträge kommen nach der Anmeldung aus Supabase. */
-const BASE = []; // Einträge liegen nur in deinem Supabase-Konto, nicht in dieser öffentlichen Datei
+// Material liegt nur in deinem Supabase-Konto. Hier stehen nur Werkzeuge, die selbst in diesem Repository liegen.
+const TOOL_URL = new URL(".", location.href).href;
+const BASE = [
+  {s:"werkzeuge", g:"Apps", k:"play", app:"ticket", dock:true, t:"Entry-Ticket", m:"Einstiegsfrage per QR-Code, Antworten anonym aufdecken", u:TOOL_URL+"entry-ticket.html", bid:"entryticket", added:"2026-12-07"}
+];
 BASE.forEach(b=>{ b.id = "b-" + (b.bid || b.u.split("/").pop()); });
 const BASE_IDS = BASE.map(b=>b.id);
+const BASE_CID = id => "c-" + id.replace(/[^a-z0-9]/gi, "");
 
 /* Speicher im Browser (schneller Start, Ersatz ohne Anmeldung) und im Online-Speicher des Kontos */
 function load(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]"); }catch(e){ return []; } }
@@ -428,8 +433,11 @@ let entries = cleanEntries(loadObj("lh-entries")) || {custom:[], edits:{}, remov
 let ITEMS = [], byId = {};
 function rebuild(){
   ITEMS = [
-    ...BASE.filter(b=>!entries.removed.includes(b.id)).map(b=>({...b, ...(entries.edits[b.id]||{}), id:b.id, base:true})),
-    ...entries.custom.map(c=>({...c, custom:true}))
+    // Ein Werkzeug, das schon als eigener Eintrag übernommen wurde, nicht doppelt zeigen
+    ...BASE.filter(b=>!entries.removed.includes(b.id) && !entries.custom.some(c=>c.id===BASE_CID(b.id)))
+      .map(b=>({...b, ...(entries.edits[b.id]||{}), id:b.id, base:true})),
+    // Übernommene Einträge ohne Link bekommen die Adresse des Werkzeugs
+    ...entries.custom.map(c=>{ const b = BASE.find(x=>BASE_CID(x.id)===c.id); return {...c, u:c.u || (b ? b.u : ""), custom:true}; })
   ];
   byId = {}; ITEMS.forEach(i=>byId[i.id]=i);
 }
