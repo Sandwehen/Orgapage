@@ -440,7 +440,7 @@ const A = "https://claude.ai/artifact/";
 // Material liegt nur in deinem Supabase-Konto. Hier stehen nur Werkzeuge, die selbst in diesem Repository liegen.
 const TOOL_URL = new URL(".", location.href).href;
 const BASE = [
-  {s:"werkzeuge", g:"Apps", k:"play", app:"ticket", dock:true, t:"Entry-Ticket", m:"Einstiegsfrage per QR-Code, Antworten anonym aufdecken", u:TOOL_URL+"entry-ticket.html", bid:"entryticket", added:"2026-12-07"},
+  {s:"werkzeuge", g:"Apps", k:"play", app:"ticket", dock:true, t:"Entry- & Exit-Ticket", m:"Einstiegs- und Abschlussfrage per QR-Code, Antworten anonym aufdecken", u:TOOL_URL+"entry-ticket.html", bid:"entryticket", added:"2026-12-07"},
   {s:"werkzeuge", g:"Apps", k:"play", app:"bolt", dock:true, t:"Quizzer", m:"Live-Quiz für die Klasse", u:"https://sandwehen.github.io/Quizzer/", bid:"quizzer"}
 ];
 BASE.forEach(b=>{ b.id = "b-" + (b.bid || b.u.split("/").pop()); });

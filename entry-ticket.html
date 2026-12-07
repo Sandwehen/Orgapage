@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Entry-Ticket</title>
+<title>Entry- &amp; Exit-Ticket</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
 <script>try{var th=localStorage.getItem("et-theme");if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
@@ -179,6 +179,53 @@ svg{flex:none}
 .s-done .check svg{width:42px;height:42px}
 .s-done h2{margin:0 0 6px;font-size:26px}
 
+/* ---------- Exit-Ticket: Umschalter, Antwortarten, Diagramm ---------- */
+.seg{display:inline-flex;background:var(--surface-2);border:1.5px solid var(--line-soft);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.big button{padding:9px 18px;font-size:15px}
+.typerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.typerow .hint{font-size:13.5px;color:var(--muted)}
+.qtag{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--surface-3);color:var(--accent);font-size:11.5px;font-weight:600}
+.q .qbody{display:flex;flex-direction:column;align-items:flex-start}
+.vb{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.vb svg{width:30px;height:30px}
+.vb .sn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.09);font-weight:700}
+.ticket.tk-only{justify-content:flex-start}
+.ticket.tk-only .vb{font-size:22px;margin-top:6px}
+.ticket.tk-only .vb svg,.ticket.tk-only .vb .sn{width:56px;height:56px;font-size:26px}
+.big-ticket .ticket .vb{font-size:24px}
+.big-ticket .ticket .vb svg,.big-ticket .ticket .vb .sn{width:60px;height:60px;font-size:28px}
+.mrow .mcol{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mrow .vb{font-size:12px;gap:5px}
+.mrow .vb svg,.mrow .vb .sn{width:24px;height:24px;font-size:12px}
+.mrow textarea::placeholder{color:#9a937a;font-style:italic}
+.chart{padding:24px 26px 6px;display:flex;flex-direction:column;gap:12px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.chart-head h4{margin:0;font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chart .avg{font-size:15px;color:var(--muted)}
+.chart .avg b{font-size:30px;color:var(--text);margin-left:6px}
+.crow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 96px;gap:14px;align-items:center}
+.crow .lab{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;min-width:0}
+.crow .lab svg{width:32px;height:32px;flex:none}
+.crow .lab .sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font-weight:700;flex:none}
+.crow .track{height:32px;border-radius:10px;background:var(--surface-2);overflow:hidden}
+.crow .fill{height:100%;border-radius:10px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.crow .num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;font-size:16px}
+.crow .num small{color:var(--muted);font-weight:500;margin-left:6px}
+.chart-sep{height:1px;background:var(--line-soft);margin:8px 26px 0}
+.choices{display:grid;gap:10px}
+.choices.ampel{grid-template-columns:repeat(3,1fr)}
+.choices.scale{grid-template-columns:repeat(5,1fr)}
+.choice{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:16px;background:var(--surface);border:2px solid var(--line-soft);font-weight:600;font-size:14px;transition:transform .12s,border-color .15s,background .15s}
+.choice:active{transform:scale(.96)}
+.choice svg{width:52px;height:52px}
+.choice .sn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font-size:22px;font-weight:700}
+.choice[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.choice[aria-pressed="true"] .sn{background:var(--accent);color:var(--accent-ink)}
+.scale-labels{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:0 4px;margin-top:-4px}
+@media (max-width:640px){.crow{grid-template-columns:110px 1fr 70px;gap:10px}.crow .lab{font-size:13.5px}}
+
 /* ---------- Prüfen ---------- */
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:35;background:var(--surface);box-shadow:-20px 0 50px rgba(0,0,0,.35);border-left:1.5px solid var(--line);display:flex;flex-direction:column}
 .drawer-head{padding:18px 18px 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line-soft)}
@@ -189,7 +236,7 @@ svg{flex:none}
 .drawer-list{flex:1;overflow:auto;padding:14px 18px}
 .drawer-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:8px}
 .drawer-foot .pill,.mod-foot .pill{width:100%;justify-content:center}
-.mrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;background:var(--ticket-paper);color:var(--ticket-ink);border-radius:12px;padding:10px 8px 10px 12px;animation:pop .3s}
+.mrow{display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:start;background:var(--ticket-paper);color:var(--ticket-ink);border-radius:12px;padding:10px 8px 10px 12px;animation:pop .3s}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 .mrow .mno{font-size:10.5px;font-weight:700;letter-spacing:.1em;opacity:.5;padding-top:5px;white-space:nowrap}
 .mrow textarea{width:100%;border:0;background:transparent;color:inherit;font-size:17px;line-height:1.35;resize:none;outline:none;padding:2px 4px;border-radius:6px;field-sizing:content;min-height:1.6em}
@@ -223,7 +270,7 @@ svg{flex:none}
 <div id="app" class="hidden">
   <div class="topbar">
     <button class="pill ghost" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Zurück</button>
-    <div class="mid">Entry-Ticket</div>
+    <div class="mid" id="topMid">Entry- &amp; Exit-Ticket</div>
     <div class="right">
       <button class="pill ghost" id="historyBtn">Meine Runden</button>
       <button class="round-btn themeBtn" title="Hell/Dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -238,12 +285,16 @@ svg{flex:none}
         <div class="eyebrow" id="setupEyebrow">Entry-Ticket · Frage wählen</div>
         <h1 id="setupTitle">Womit startet die Stunde?</h1>
       </div>
+      <div class="seg big" id="modeSeg" role="group" aria-label="Ticket-Art"><button data-mode="entry" aria-pressed="true">Entry-Ticket</button><button data-mode="exit" aria-pressed="false">Exit-Ticket</button></div>
       <button class="pill" id="randomBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Zufallsfrage</button>
     </div>
     <label class="own">
       <input id="ownInput" maxlength="160" placeholder="Eigene Frage eingeben …" autocomplete="off">
       <button class="pill" id="ownUse">Übernehmen</button>
     </label>
+    <div class="typerow hidden" id="typeRow"><span class="muted" style="font-size:14px;font-weight:600">Antwortart</span>
+      <div class="seg" id="typeSeg" role="group" aria-label="Antwortart"><button data-type="text">Freitext</button><button data-type="ampel">Ampel</button><button data-type="scale">Skala 1–5</button></div>
+      <span class="hint" id="typeHint"></span></div>
     <div class="tabs" id="tabs"></div>
     <div class="qgrid" id="qgrid"></div>
   </section>
@@ -253,7 +304,7 @@ svg{flex:none}
     <div class="live-head">
       <div class="tk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg></div>
       <div class="qtxt">
-        <div class="eyebrow">Entry-Ticket · Freitext</div>
+        <div class="eyebrow" id="liveEyebrow">Entry-Ticket · Freitext</div>
         <h2 id="liveQ"></h2>
       </div>
       <div class="head-right">
@@ -287,6 +338,7 @@ svg{flex:none}
           <div class="sub" id="subLine">Noch verdeckt. „Aufdecken“, wenn alle fertig sind.</div>
           <div class="closed-note hidden" id="closedNote">Antworten sind beendet.</div>
         </div>
+        <div class="chart hidden" id="chart"></div>
         <div class="tickets hidden" id="tickets"></div>
       </div>
       <aside class="side" id="side">
@@ -345,15 +397,16 @@ svg{flex:none}
     </div>
 
     <div id="sCode" class="hidden" style="display:flex;flex-direction:column;gap:14px">
-      <div class="s-head"><div class="tk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg></div><div><div class="eyebrow">Entry-Ticket</div><h2>Gib den Code von der Tafel ein</h2></div></div>
+      <div class="s-head"><div class="tk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg></div><div><div class="eyebrow">Ticket</div><h2>Gib den Code von der Tafel ein</h2></div></div>
       <input class="code-in" id="codeIn" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
       <button class="pill primary big s-send" id="codeGo">Weiter</button>
       <div class="warn hidden" id="codeErr"></div>
     </div>
 
     <div id="sForm" class="hidden" style="display:flex;flex-direction:column;gap:14px">
-      <div class="s-head"><div class="tk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg></div><div><div class="eyebrow">Entry-Ticket</div><h2 id="sQ"></h2></div></div>
-      <div class="s-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Freitext</div>
+      <div class="s-head"><div class="tk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M9 6v12" stroke-dasharray="2 2.5"/></svg></div><div><div class="eyebrow" id="sEyebrow">Entry-Ticket</div><h2 id="sQ"></h2></div></div>
+      <div class="s-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg><span id="sType">Freitext</span></div>
+      <div id="sChoice" class="hidden" style="display:flex;flex-direction:column;gap:10px"></div>
       <div class="s-paper">
         <textarea id="sText" maxlength="200" placeholder="Deine Antwort …"></textarea>
         <small id="sCount">0 / 200</small>
@@ -485,7 +538,140 @@ const CATS = [
   ]}
 ];
 
-const ALL = []; CATS.forEach(c => c.q.forEach(t => ALL.push({t, cat:c})));
+const ALL = []; CATS.forEach(c => c.q.forEach(t => ALL.push({t, y:"text", cat:c})));
+
+/* Exit-Fragen: y = Antwortart (text, ampel, scale), l = eigene Beschriftung */
+const GUT = ["Gut","Geht so","Nicht gut"];
+const EXIT_CATS = [
+  {id:"x-gelernt", name:"Gelernt & Merken", color:"#0a84ff", q:[
+    {t:"Was hast du heute gelernt?"},
+    {t:"Nenne eine Sache, die du dir von heute merkst."},
+    {t:"Erkläre den wichtigsten Begriff von heute in einem Satz."},
+    {t:"Was war heute neu für dich?"},
+    {t:"Fasse die Stunde in einem Satz zusammen."},
+    {t:"Fasse die Stunde in drei Wörtern zusammen."},
+    {t:"Wie würdest du das Thema von heute einem jüngeren Kind erklären?"},
+    {t:"Welches Beispiel von heute hilft dir beim Merken?"},
+    {t:"Was hast du heute geschafft, worauf du stolz bist?"},
+    {t:"Was war heute die wichtigste Aufgabe?"},
+    {t:"Welcher Fehler ist dir heute passiert? Was lernst du daraus?"},
+    {t:"Wo kannst du das Gelernte im Alltag gebrauchen?"},
+    {t:"Was weißt du jetzt, was du vorher nicht wusstest?"},
+    {t:"Welcher Tipp von heute hilft dir weiter?"},
+    {t:"Schreibe eine Testfrage zum Thema von heute."}
+  ]},
+  {id:"x-verstanden", name:"Verständnis", color:"#30d158", q:[
+    {t:"Wie gut hast du das Thema heute verstanden?", y:"ampel"},
+    {t:"Kannst du die Aufgaben von heute allein lösen?", y:"ampel"},
+    {t:"Kannst du das Thema jemand anderem erklären?", y:"ampel"},
+    {t:"Hast du die Hausaufgabe verstanden?", y:"ampel"},
+    {t:"Konntest du heute gut mitkommen?", y:"ampel"},
+    {t:"Kennst du jetzt alle wichtigen Begriffe von heute?", y:"ampel"},
+    {t:"Weißt du, was du als Nächstes üben musst?", y:"ampel"},
+    {t:"Wie fit fühlst du dich für die nächste Arbeit zu diesem Thema?", y:"ampel"},
+    {t:"Wie sicher fühlst du dich beim Thema?", y:"scale", l:["sehr unsicher","sehr sicher"]},
+    {t:"Wie schwer fandest du die Aufgaben heute?", y:"scale", l:["sehr leicht","sehr schwer"]},
+    {t:"Wie gut kannst du die Aufgaben jetzt allein lösen?", y:"scale", l:["gar nicht","sehr gut"]},
+    {t:"Wie viel hast du heute dazugelernt?", y:"scale", l:["wenig","sehr viel"]},
+    {t:"Wie gut hast du die Erklärungen heute verstanden?", y:"scale", l:["gar nicht","sehr gut"]},
+    {t:"Wie weit bist du mit deinen Aufgaben gekommen?", y:"scale", l:["kaum","alles fertig"]},
+    {t:"Wie sicher bist du bei den Fachbegriffen von heute?", y:"scale", l:["sehr unsicher","sehr sicher"]}
+  ]},
+  {id:"x-feedback", name:"Feedback zur Stunde", color:"#ff9f0a", q:[
+    {t:"Wie hat dir die Stunde heute gefallen?", y:"scale", l:["gar nicht","sehr gut"]},
+    {t:"Wie war das Tempo heute?", y:"scale", l:["zu langsam","zu schnell"]},
+    {t:"Wie gut konntest du dich heute konzentrieren?", y:"scale", l:["gar nicht","sehr gut"]},
+    {t:"Wie gut hast du heute mitgemacht?", y:"scale", l:["gar nicht","sehr gut"]},
+    {t:"Wie hilfreich war das Material heute?", y:"scale", l:["gar nicht","sehr hilfreich"]},
+    {t:"Wie hat die Zusammenarbeit in deiner Gruppe geklappt?", y:"ampel", l:GUT},
+    {t:"Wie ruhig war es heute zum Arbeiten?", y:"ampel", l:["Ruhig","Geht so","Zu laut"]},
+    {t:"Wie fühlst du dich nach der Stunde?", y:"ampel", l:GUT},
+    {t:"Waren die Erklärungen heute verständlich?", y:"ampel", l:["Ja","Teilweise","Nein"]},
+    {t:"Was hat dir heute beim Lernen geholfen?"},
+    {t:"Was hat dich heute beim Lernen gestört?"},
+    {t:"Was war heute gut und soll so bleiben?"},
+    {t:"Was sollen wir nächstes Mal anders machen?"},
+    {t:"Welche Aufgabe hat dir heute am meisten Spaß gemacht?"},
+    {t:"Was wünschst du dir für die nächste Stunde?"}
+  ]},
+  {id:"x-ausblick", name:"Fragen & Ausblick", color:"#bf5af2", q:[
+    {t:"Was ist dir heute noch unklar?"},
+    {t:"Welche Frage hast du noch zum Thema?"},
+    {t:"Was möchtest du nächste Stunde noch einmal üben?"},
+    {t:"Wobei brauchst du noch Hilfe?"},
+    {t:"Was willst du zu Hause noch wiederholen?"},
+    {t:"Was möchtest du als Nächstes zum Thema wissen?"},
+    {t:"Welche Aufgabe möchtest du noch einmal erklärt bekommen?"},
+    {t:"Was nimmst du dir für die nächste Stunde vor?"},
+    {t:"Worauf freust du dich beim nächsten Thema?"},
+    {t:"Was machst du, wenn du bei einer Aufgabe nicht weiterkommst?"},
+    {t:"Welches Ziel hast du für die nächste Stunde?"},
+    {t:"Was wäre eine gute Hausaufgabe zum Thema von heute?"},
+    {t:"Was könnte in der nächsten Arbeit zu diesem Thema drankommen?"},
+    {t:"Wie willst du das Gelernte üben?"},
+    {t:"Was möchtest du deiner Lehrkraft heute noch sagen?"}
+  ]}
+];
+const EXIT_ALL = []; EXIT_CATS.forEach(c => c.q.forEach(x => EXIT_ALL.push({t:x.t, y:x.y || "text", l:x.l, cat:c})));
+
+const TYPE_NAME = {text:"Freitext", ampel:"Ampel", scale:"Skala 1–5"};
+const AMPEL_DEF = ["Verstanden","Teilweise","Noch nicht"], SCALE_DEF = ["gar nicht","sehr gut"];
+const AMPEL_COL = ["#3ecf8e","#f5c542","#ff6b5e"], AMPEL_PAPER = ["#CFF3DF","#FBEFC2","#FBD3CF"];
+const defLabels = y => y === "ampel" ? AMPEL_DEF : y === "scale" ? SCALE_DEF : [];
+/* Frage-Angaben säubern: gilt für gespeicherte Fragen, Nachrichten und Links */
+function qMeta(o){
+  o = o || {};
+  const type = TYPE_NAME[o.type] ? o.type : "text";
+  const need = type === "ampel" ? 3 : type === "scale" ? 2 : 0;
+  let labels = Array.isArray(o.labels) ? o.labels.map(x => String(x).trim().slice(0, 40)) : [];
+  if (labels.length !== need || labels.some(x => !x)) labels = defLabels(type);
+  return {mode: o.mode === "exit" ? "exit" : "entry", type, labels};
+}
+const modeName = m => m === "exit" ? "Exit-Ticket" : "Entry-Ticket";
+function normV(type, v){
+  v = parseInt(v, 10);
+  if (type === "ampel") return v >= 1 && v <= 3 ? v : null;
+  if (type === "scale") return v >= 1 && v <= 5 ? v : null;
+  return null;
+}
+const validAnswer = (type, text, v) => type === "text" ? !!text.trim() : v != null;
+function faceSvg(i, color){
+  const mouth = ["M8 14.2c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2", "M8.5 15.2h7", "M8 16.6c1-1.5 2.4-2.2 4-2.2s3 .7 4 2.2"][i];
+  return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="' + (color || AMPEL_COL[i]) + '"/><circle cx="9" cy="10" r="1.25" fill="#1b2a2e"/><circle cx="15" cy="10" r="1.25" fill="#1b2a2e"/><path d="' + mouth + '" fill="none" stroke="#1b2a2e" stroke-width="1.7" stroke-linecap="round"/></svg>';
+}
+/* Wert als Abzeichen: Smiley mit Beschriftung oder Zahl */
+function valueBadge(meta, v){
+  const b = el("span", "vb");
+  if (meta.type === "ampel") { b.innerHTML = faceSvg(v - 1); b.appendChild(el("span", null, meta.labels[v - 1])); }
+  else if (meta.type === "scale") { b.appendChild(el("span", "sn", String(v))); if (v === 1 || v === 5) b.appendChild(el("span", null, meta.labels[v === 1 ? 0 : 1])); }
+  return b;
+}
+/* Diagramm: Verteilung der Antworten */
+function renderChart(box, meta, answers){
+  box.innerHTML = "";
+  const n = answers.length;
+  const head = el("div", "chart-head"); head.appendChild(el("h4", null, "Übersicht · " + n + (n === 1 ? " Antwort" : " Antworten")));
+  if (meta.type === "scale" && n) {
+    const avg = answers.reduce((s, a) => s + a.v, 0) / n;
+    const d = el("div", "avg", "Durchschnitt"); d.appendChild(el("b", null, avg.toFixed(1).replace(".", ","))); head.appendChild(d);
+  }
+  box.appendChild(head);
+  const opts = meta.type === "ampel" ? [1,2,3] : [5,4,3,2,1];
+  const fills = [];
+  opts.forEach(v => {
+    const c = answers.filter(a => a.v === v).length, pct = n ? Math.round(c / n * 100) : 0;
+    const row = el("div", "crow"), lab = el("div", "lab");
+    if (meta.type === "ampel") { lab.innerHTML = faceSvg(v - 1); lab.appendChild(el("span", null, meta.labels[v - 1])); }
+    else { lab.appendChild(el("span", "sn", String(v))); if (v === 1 || v === 5) lab.appendChild(el("span", null, meta.labels[v === 1 ? 0 : 1])); }
+    const track = el("div", "track"), fill = el("div", "fill");
+    fill.style.background = meta.type === "ampel" ? AMPEL_COL[v - 1] : "color-mix(in srgb, var(--accent) " + (40 + v * 12) + "%, transparent)";
+    track.appendChild(fill);
+    const num = el("div", "num", String(c)); num.appendChild(el("small", null, pct + " %"));
+    row.append(lab, track, num); box.appendChild(row);
+    fills.push([fill, pct]);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, p]) => f.style.width = Math.max(p, p ? 2 : 0) + "%")));
+}
 
 const NTFY = "https://ntfy.sh/";
 const PREFIX = "entryticket-v1-";
@@ -532,7 +718,8 @@ async function pollLatestQuestion(topic){
 
 /* Liste zum Prüfen: gleiche Darstellung auf Tafel und Lehrer-Handy */
 const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-function syncModList(box, items, onEdit, onDel){
+function syncModList(box, items, onEdit, onDel, meta){
+  meta = meta || qMeta({});
   const rows = new Map([...box.querySelectorAll(".mrow")].map(r => [r.dataset.id, r]));
   const ids = new Set(items.map(i => i.id));
   rows.forEach((r, id) => { if (!ids.has(id)) r.remove(); });
@@ -543,13 +730,16 @@ function syncModList(box, items, onEdit, onDel){
     let row = rows.get(it.id);
     if (!row) {
       row = el("div", "mrow"); row.dataset.id = it.id;
-      const no = el("span", "mno");
+      const no = el("span", "mno"), col = el("div", "mcol");
+      col.appendChild(no);
+      if (meta.type !== "text" && it.v != null) col.appendChild(valueBadge(meta, it.v));
       const ta = el("textarea"); ta.maxLength = 200; ta.rows = 1; ta.setAttribute("aria-label", "Ticket bearbeiten");
+      if (meta.type !== "text") ta.placeholder = "kein Kommentar";
       const del = el("button", "mdel"); del.innerHTML = TRASH; del.title = "Löschen";
       ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ta.blur(); } if (e.key === "Escape") { ta.value = ta.dataset.orig; ta.blur(); } });
       ta.addEventListener("blur", () => {
         const v = ta.value.trim().slice(0, 200);
-        if (!v) { ta.value = ta.dataset.orig; return; }
+        if (!v && meta.type === "text") { ta.value = ta.dataset.orig; return; }
         if (v !== ta.dataset.orig) { ta.dataset.orig = v; onEdit(row.dataset.id, v); }
       });
       let armT = 0;
@@ -557,7 +747,7 @@ function syncModList(box, items, onEdit, onDel){
         if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "Löschen?"; clearTimeout(armT); armT = setTimeout(() => { del.classList.remove("armed"); del.innerHTML = TRASH; }, 2500); return; }
         onDel(row.dataset.id);
       };
-      row.append(no, ta, del);
+      row.append(col, ta, del);
     }
     row.querySelector(".mno").textContent = "NR. " + String(it.no).padStart(2, "0");
     const ta = row.querySelector("textarea");
@@ -580,21 +770,24 @@ function startMod(){
   const topic = topicOf(code);
   $("mCode").textContent = "Code " + code;
   const Q = new Map(); let curQ = null;
-  const ensure = qid => { if (!Q.has(qid)) Q.set(qid, {qid, text:"", answers:[], hidden:new Set(), revealed:false, closed:false}); return Q.get(qid); };
+  const ensure = qid => { if (!Q.has(qid)) Q.set(qid, {qid, text:"", meta:qMeta({}), answers:[], hidden:new Set(), revealed:false, closed:false}); return Q.get(qid); };
   const send = obj => publish(topic, {t:"m", k:key, ...obj}).catch(() => { $("mState").textContent = "Senden fehlgeschlagen. Prüfe dein Internet."; });
 
   function apply(raw){
     let p; try { p = JSON.parse(raw); } catch(_) { return; }
     if (!p || !p.qid) return;
-    if (p.t === "q" && typeof p.text === "string") { const q = ensure(p.qid); q.text = p.text; curQ = q; }
-    else if (p.t === "a" && typeof p.text === "string" && p.id) { const q = ensure(p.qid); if (!q.closed && !q.answers.some(a => a.id === p.id)) q.answers.push({id:String(p.id).slice(0,20), text:p.text.slice(0,200), no:q.answers.length + 1}); }
+    if (p.t === "q" && typeof p.text === "string") { const q = ensure(p.qid); q.text = p.text; q.meta = qMeta(p); curQ = q; }
+    else if (p.t === "a" && typeof p.text === "string" && p.id) {
+      const q = ensure(p.qid), v = normV(q.meta.type, p.v), text = p.text.slice(0, 200);
+      if (!q.closed && validAnswer(q.meta.type, text, v) && !q.answers.some(a => a.id === p.id)) q.answers.push({id:String(p.id).slice(0,20), text, v, no:q.answers.length + 1});
+    }
     else if (p.t === "m" && p.k === key) { const q = ensure(p.qid); modApply(q, p); }
     else return;
     render();
   }
   function modApply(q, p){
     const a = q.answers.find(x => x.id === p.id);
-    if (p.op === "edit" && a && typeof p.text === "string") a.text = p.text.slice(0, 200);
+    if (p.op === "edit" && a && typeof p.text === "string" && validAnswer(q.meta.type, p.text, a.v)) a.text = p.text.slice(0, 200);
     if (p.op === "del" && p.id) q.hidden.add(p.id);
     if (p.op === "reveal") q.revealed = true;
     if (p.op === "hide") q.revealed = false;
@@ -606,7 +799,7 @@ function startMod(){
     if (!curQ) return;
     $("mQ").textContent = curQ.text;
     const items = curQ.answers.filter(a => !curQ.hidden.has(a.id)).map((a, i) => ({...a, no: i + 1}));
-    syncModList($("mList"), items, (id, text) => act({op:"edit", id, text}), id => act({op:"del", id}));
+    syncModList($("mList"), items, (id, text) => act({op:"edit", id, text}), id => act({op:"del", id}), curQ.meta);
     const b = $("mRelease");
     b.disabled = !curQ.revealed && items.length === 0;
     b.textContent = curQ.revealed ? "Wieder verdecken" : "Alle freischalten (" + items.length + ")";
@@ -628,13 +821,35 @@ function startMod(){
 function startStudent(){
   $("student").classList.remove("hidden");
   let code = cleanCode(params.get("c"));
-  let q = params.get("i") && params.get("q") ? {qid: params.get("i"), text: params.get("q")} : null;
+  let q = params.get("i") && params.get("q") ? {qid: params.get("i"), text: params.get("q"), mode: params.get("mo"), type: params.get("y"), labels: (params.get("l") || "").split("|")} : null;
+  let chosen = null;
+  const canSend = () => validAnswer(qMeta(q).type, $("sText").value, chosen);
 
   const show = id => ["sCode","sForm","sDone"].forEach(x => $(x).classList.toggle("hidden", x !== id));
   const sentKey = qid => "et-sent-" + code + "-" + qid;
 
   function openForm(){
+    const m = qMeta(q);
     $("sQ").textContent = q.text;
+    $("sEyebrow").textContent = modeName(m.mode);
+    $("sType").textContent = m.type === "text" ? "Freitext" : m.type === "ampel" ? "Tippe an, was passt" : "Wähle eine Zahl von 1 bis 5";
+    chosen = null;
+    const box = $("sChoice"); box.innerHTML = ""; box.classList.toggle("hidden", m.type === "text");
+    if (m.type !== "text") {
+      const grid = el("div", "choices " + m.type);
+      const opts = m.type === "ampel" ? [1,2,3] : [1,2,3,4,5];
+      opts.forEach(v => {
+        const b = el("button", "choice"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        if (m.type === "ampel") { b.innerHTML = faceSvg(v - 1); b.appendChild(el("span", null, m.labels[v - 1])); }
+        else b.appendChild(el("span", "sn", String(v)));
+        b.onclick = () => { chosen = v; grid.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", x === b)); $("sSend").disabled = !canSend(); };
+        grid.appendChild(b);
+      });
+      box.appendChild(grid);
+      if (m.type === "scale") { const sl = el("div", "scale-labels"); sl.append(el("span", null, "1 = " + m.labels[0]), el("span", null, "5 = " + m.labels[1])); box.appendChild(sl); }
+    }
+    $("sText").placeholder = m.type === "text" ? "Deine Antwort …" : "Magst du etwas dazu schreiben? (freiwillig)";
+    $("sText").style.minHeight = m.type === "text" ? "" : "90px";
     $("sText").value = ""; $("sCount").textContent = "0 / 200"; $("sSend").disabled = true; $("sErr").classList.add("hidden");
     if (store.get(sentKey(q.qid))) { show("sDone"); return; }
     show("sForm");
@@ -661,14 +876,16 @@ function startStudent(){
 
   $("sText").addEventListener("input", e => {
     $("sCount").textContent = e.target.value.length + " / 200";
-    $("sSend").disabled = e.target.value.trim().length === 0;
+    $("sSend").disabled = !canSend();
   });
   $("sSend").onclick = async () => {
     const text = $("sText").value.trim().slice(0, 200);
-    if (!text) return;
+    if (!canSend()) return;
     $("sSend").disabled = true; $("sSend").textContent = "Wird eingelöst …"; $("sErr").classList.add("hidden");
     try {
-      await publish(topicOf(code), {t:"a", qid:q.qid, id:rid(10), text});
+      const payload = {t:"a", qid:q.qid, id:rid(10), text};
+      if (chosen != null) payload.v = chosen;
+      await publish(topicOf(code), payload);
       store.set(sentKey(q.qid), true);
       $("sCheckMsg").classList.add("hidden");
       show("sDone");
@@ -700,6 +917,9 @@ function startTeacher(){
   $("app").classList.remove("hidden");
   let R = store.get("et-round3");     // aktuelle Runde
   let selected = "", activeCat = "alle", pickMode = "new";   // "new" | "next"
+  let mode = "entry", selType = "text", selLabels = [];       // Entry oder Exit, Antwortart der gewählten Frage
+  const POOL = m => (m || mode) === "exit" ? EXIT_ALL : ALL;
+  const CATSOF = () => mode === "exit" ? EXIT_CATS : CATS;
   let es = null, bc = null, timer = null;
 
   /* ---------- Speichern ---------- */
@@ -711,7 +931,7 @@ function startTeacher(){
   /* ---------- Setup / Fragenauswahl ---------- */
   function renderTabs(){
     const tabs = $("tabs"); tabs.innerHTML = "";
-    [{id:"alle", name:"Alle (90)"}, ...CATS].forEach(c => {
+    [{id:"alle", name:"Alle (" + POOL().length + ")"}, ...CATSOF()].forEach(c => {
       const b = el("button", "tab", c.name);
       b.setAttribute("aria-pressed", activeCat === c.id);
       b.onclick = () => { activeCat = c.id; renderTabs(); renderQs(); };
@@ -720,38 +940,65 @@ function startTeacher(){
   }
   function renderQs(){
     const g = $("qgrid"); g.innerHTML = "";
-    ALL.forEach((item, i) => {
+    POOL().forEach((item, i) => {
       if (activeCat !== "alle" && item.cat.id !== activeCat) return;
       const b = el("button", "q"); b.setAttribute("aria-pressed", selected === item.t);
       const d = el("span", "dot"); d.style.background = item.cat.color;
-      b.append(el("span", "n", i + 1), el("span", null, item.t), d);
-      b.onclick = () => select(item.t);
+      const body = el("span", "qbody"); body.appendChild(el("span", null, item.t));
+      if (mode === "exit") body.appendChild(el("span", "qtag", TYPE_NAME[item.y]));
+      b.append(el("span", "n", i + 1), body, d);
+      b.onclick = () => select(item);
       g.appendChild(b);
     });
   }
-  function select(t){
-    selected = t;
-    $("selText").textContent = t || "Noch keine Frage gewählt";
-    $("startBtn").disabled = !t;
-    renderQs();
+  function select(item){
+    if (item && typeof item === "object") { selected = item.t; selType = mode === "exit" ? item.y : "text"; selLabels = item.l || defLabels(selType); }
+    else { selected = item || ""; if (mode !== "exit") { selType = "text"; selLabels = []; } }
+    $("selText").textContent = selected || "Noch keine Frage gewählt";
+    $("startBtn").disabled = !selected;
+    renderType(); renderQs();
   }
-  const randomQ = () => {
-    const pool = ALL.filter(x => !R || !R.questions.some(q => q.text === x.t));
-    return (pool.length ? pool : ALL)[Math.floor(Math.random() * (pool.length || ALL.length))].t;
+  function renderType(){
+    $("typeRow").classList.toggle("hidden", mode !== "exit");
+    $("typeSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === selType));
+    $("typeHint").textContent = selType === "ampel" ? selLabels.join(" · ") : selType === "scale" ? "1 = " + selLabels[0] + " · 5 = " + selLabels[1] : "Antwort mit eigenen Worten";
+    $("selLabel").textContent = mode === "exit" ? "Exit-Ticket · " + TYPE_NAME[selType] : "Entry-Ticket · Freitext";
+  }
+  $("typeSeg").addEventListener("click", e => {
+    const b = e.target.closest("[data-type]"); if (!b) return;
+    selType = b.dataset.type;
+    const item = POOL().find(x => x.t === selected);
+    selLabels = item && item.y === selType && item.l ? item.l : defLabels(selType);
+    renderType();
+  });
+  function setMode(m){
+    mode = m; activeCat = "alle"; selType = "text"; selLabels = [];
+    $("modeSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+    const next = pickMode === "next";
+    $("setupEyebrow").textContent = modeName(mode) + (next ? " · Code " + R.code : " · Frage wählen");
+    $("setupTitle").textContent = next ? "Nächste Frage wählen" : mode === "exit" ? "Womit endet die Stunde?" : "Womit startet die Stunde?";
+    $("ownInput").value = "";
+    select(""); renderTabs();
+  }
+  $("modeSeg").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
+  const randomQ = m => {
+    const all = POOL(m), pool = all.filter(x => !R || !R.questions.some(q => q.text === x.t));
+    return (pool.length ? pool : all)[Math.floor(Math.random() * (pool.length || all.length))];
   };
   $("randomBtn").onclick = () => {
-    const pool = activeCat === "alle" ? ALL : ALL.filter(x => x.cat.id === activeCat);
-    select(pool[Math.floor(Math.random() * pool.length)].t);
+    const pool = activeCat === "alle" ? POOL() : POOL().filter(x => x.cat.id === activeCat);
+    select(pool[Math.floor(Math.random() * pool.length)]);
   };
   const useOwn = () => { const v = $("ownInput").value.trim(); if (v) select(v); };
   $("ownUse").onclick = e => { e.preventDefault(); useOwn(); };
-  $("ownInput").addEventListener("input", e => { const v = e.target.value.trim(); if (v) { selected = v; $("selText").textContent = v; $("startBtn").disabled = false; renderQs(); } });
+  $("ownInput").addEventListener("input", e => { const v = e.target.value.trim(); if (v) { selected = v; $("selText").textContent = v; $("startBtn").disabled = false; if (mode === "exit" && POOL().some(x => x.t === v) === false) selLabels = defLabels(selType); renderType(); renderQs(); } });
   $("ownInput").addEventListener("keydown", e => { if (e.key === "Enter") { useOwn(); go(); } });
   $("startBtn").onclick = () => go();
   function go(){
     if (!selected) return;
-    if (pickMode === "next" && R) { setQuestion(selected); showLive(); }
-    else newRound(selected);
+    const q = {text:selected, mode, type: mode === "exit" ? selType : "text", labels: mode === "exit" ? selLabels : []};
+    if (pickMode === "next" && R) { setQuestion(q); showLive(); }
+    else newRound(q);
   }
 
   function showSetup(mode){
@@ -760,12 +1007,10 @@ function startTeacher(){
     $("live").classList.add("hidden");
     $("setup").classList.remove("hidden"); $("setupBar").classList.remove("hidden");
     const next = mode === "next";
-    $("setupEyebrow").textContent = next ? "Entry-Ticket · Code " + R.code : "Entry-Ticket · Frage wählen";
-    $("setupTitle").textContent = next ? "Nächste Frage wählen" : "Womit startet die Stunde?";
     $("startBtn").textContent = next ? "Frage stellen" : "Runde starten";
     $("backBtn").classList.toggle("hidden", !next);
-    select(""); $("ownInput").value = "";
-    renderTabs(); renderQs();
+    $("topMid").textContent = "Entry- & Exit-Ticket";
+    setMode(next && R ? qMeta(cur()).mode : "entry");
     window.scrollTo(0, 0);
   }
 
@@ -780,20 +1025,22 @@ function startTeacher(){
     showLive();
   }
 
-  function setQuestion(text){
-    const qid = rid(6);
-    R.questions.push({qid, text, answers:[], hidden:[], closed:false, revealed:false, asked: Date.now()});
+  function setQuestion(o){
+    const qid = rid(6), m = qMeta(o);
+    R.questions.push({qid, text:o.text, mode:m.mode, type:m.type, labels:m.labels, answers:[], hidden:[], closed:false, revealed:false, asked: Date.now()});
     R.qid = qid;
     save();
-    publish(R.topic, {t:"q", qid, text}).catch(() => setStatus("err", "Frage konnte nicht gesendet werden"));
+    publish(R.topic, {t:"q", qid, text:o.text, mode:m.mode, type:m.type, labels:m.labels}).catch(() => setStatus("err", "Frage konnte nicht gesendet werden"));
   }
+  const keepAnswers = q => q.answers.filter(a => !q.hidden.includes(a.id)).map(a => a.v != null ? {text:a.text, v:a.v} : {text:a.text});
+  const histQ = q => ({text:q.text, mode:q.mode, type:q.type, labels:q.labels, answers:keepAnswers(q)});
 
   function archive(){
     if (!R) return;
     const used = R.questions.filter(q => q.answers.length);
     if (used.length) {
       const h = store.get("et-history") || [];
-      h.unshift({code:R.code, created:R.created, questions: used.map(q => ({text:q.text, answers:q.answers.filter(a => !q.hidden.includes(a.id)).map(a => a.text)}))});
+      h.unshift({code:R.code, created:R.created, questions: used.map(histQ)});
       store.set("et-history", h.slice(0, 40));
     }
     store.del("et-round3");
@@ -803,7 +1050,10 @@ function startTeacher(){
   function showLive(){
     $("setup").classList.add("hidden"); $("setupBar").classList.add("hidden");
     $("live").classList.remove("hidden"); $("backBtn").classList.remove("hidden");
+    const m = qMeta(cur());
     $("liveQ").textContent = cur().text;
+    $("liveEyebrow").textContent = modeName(m.mode) + " · " + TYPE_NAME[m.type];
+    $("topMid").textContent = modeName(m.mode);
     $("codeTxt").textContent = R.code; $("sideCode").textContent = R.code;
     const short = baseUrl().replace(/^https?:\/\//, "");
     $("howTxt").textContent = "QR-Code scannen oder " + short + " öffnen und den Code eingeben.";
@@ -813,7 +1063,7 @@ function startTeacher(){
     render(false);
     connect();
   }
-  const studentUrl = () => baseUrl() + "#c=" + R.code + "&i=" + R.qid + "&q=" + encodeURIComponent(cur().text);
+  const studentUrl = () => { const m = qMeta(cur()); return baseUrl() + "#c=" + R.code + "&i=" + R.qid + "&q=" + encodeURIComponent(cur().text) + (m.mode === "exit" ? "&mo=exit" : "") + (m.type !== "text" ? "&y=" + m.type + "&l=" + encodeURIComponent(m.labels.join("|")) : ""); };
   function drawQr(box, url){
     try { const qr = qrcode(0, "M"); qr.addData(url); qr.make(); box.innerHTML = qr.createSvgTag({cellSize:8, margin:0, scalable:true}); }
     catch(e) { box.textContent = "QR-Code konnte nicht erstellt werden."; }
@@ -840,15 +1090,17 @@ function startTeacher(){
     if (!p || p.t !== "a" || typeof p.text !== "string" || !p.id || !R) return;
     const q = R.questions.find(x => x.qid === p.qid);
     if (!q) return;
-    addAnswer(q, String(p.id).slice(0, 20), p.text.slice(0, 200));
+    addAnswer(q, String(p.id).slice(0, 20), p.text.slice(0, 200), p.v);
   }
-  function addAnswer(q, id, text){
-    if (!text.trim() || q.answers.some(a => a.id === id)) return;
+  function addAnswer(q, id, text, v){
+    const type = qMeta(q).type; v = normV(type, v);
+    if (!validAnswer(type, text, v) || q.answers.some(a => a.id === id)) return;
     if (q.closed) return;
     const a = {id, text, no: q.answers.length + 1};
+    if (v != null) a.v = v;
     q.answers.push(a); save();
     if (q.qid !== R.qid) return;
-    if (q.revealed) appendTicket(a, 0);
+    if (q.revealed) { appendTicket(a, 0); if (qMeta(q).type !== "text") renderChart($("chart"), qMeta(q), visible()); }
     renderDrawer();
     updateCounts(true);
   }
@@ -858,7 +1110,7 @@ function startTeacher(){
     const q = R.questions.find(x => x.qid === p.qid); if (!q) return;
     const a = q.answers.find(x => x.id === p.id);
     let changed = false;
-    if (p.op === "edit" && a && typeof p.text === "string" && a.text !== p.text.slice(0,200)) { a.text = p.text.slice(0, 200); changed = true; }
+    if (p.op === "edit" && a && typeof p.text === "string" && a.text !== p.text.slice(0,200) && validAnswer(qMeta(q).type, p.text, a.v)) { a.text = p.text.slice(0, 200); changed = true; }
     if (p.op === "del" && p.id && !q.hidden.includes(p.id)) { q.hidden.push(p.id); changed = true; }
     if (p.op === "reveal" && !q.revealed) { q.revealed = true; changed = "reveal"; if (q.qid === R.qid) $("drawer").classList.add("hidden"); }
     if (p.op === "hide" && q.revealed) { q.revealed = false; changed = true; }
@@ -877,7 +1129,7 @@ function startTeacher(){
   function renderDrawer(){
     if ($("drawer").classList.contains("hidden")) return;
     const q = cur();
-    syncModList($("drawerList"), visible(), (id, text) => mod("edit", {id, text}), id => mod("del", {id}));
+    syncModList($("drawerList"), visible(), (id, text) => mod("edit", {id, text}), id => mod("del", {id}), qMeta(q));
     const n = visible().length, b = $("releaseBtn");
     b.textContent = q.revealed ? "Wieder verdecken" : "Alle freischalten (" + n + ")";
     b.classList.toggle("primary", !q.revealed);
@@ -917,20 +1169,27 @@ function startTeacher(){
     $("closeBtn").textContent = q.closed ? "Antworten öffnen" : "Antworten beenden";
     $("closeBtn").classList.toggle("on", q.closed);
     $("emptyState").classList.toggle("hidden", q.revealed);
-    const box = $("tickets");
+    const box = $("tickets"), m = qMeta(q), ch = $("chart");
+    const showChart = q.revealed && m.type !== "text";
+    ch.classList.toggle("hidden", !showChart);
+    if (showChart) renderChart(ch, m, visible());
     box.classList.toggle("hidden", !q.revealed);
     box.innerHTML = "";
     if (q.revealed) visible().forEach((a, i) => appendTicket(a, animate ? i * 70 : -1));
     renderDrawer();
   }
 
-  function ticketEl(a, delay){
-    const t = el("button", "ticket" + (delay >= 0 ? " flip" : ""));
-    t.style.setProperty("--c", PAPER[hash(a.id) % PAPER.length]);
+  function ticketEl(a, delay, meta){
+    meta = meta || qMeta(cur());
+    const hasV = meta.type !== "text" && a.v != null;
+    const t = el("button", "ticket" + (delay >= 0 ? " flip" : "") + (hasV && !a.text ? " tk-only" : ""));
+    t.style.setProperty("--c", meta.type === "ampel" && hasV ? AMPEL_PAPER[a.v - 1] : PAPER[hash(a.id) % PAPER.length]);
     t.style.setProperty("--r", (((hash(a.id + "r") % 40) - 20) / 10) + "deg");
     if (delay > 0) t.style.setProperty("--d", delay + "ms");
-    const h = el("div", "tk-head"); h.append(el("span", null, "Entry-Ticket"), el("span", null, "Nr. " + String(a.no).padStart(2, "0")));
-    t.append(h, el("div", "tk-text", a.text));
+    const h = el("div", "tk-head"); h.append(el("span", null, modeName(meta.mode)), el("span", null, "Nr. " + String(a.no).padStart(2, "0")));
+    t.appendChild(h);
+    if (hasV) t.appendChild(valueBadge(meta, a.v));
+    if (a.text) t.appendChild(el("div", "tk-text", a.text));
     return t;
   }
   function appendTicket(a, delay){
@@ -949,7 +1208,7 @@ function startTeacher(){
 
   function openTicket(a){
     const wrap = el("div", "big-ticket");
-    const t = ticketEl(a, -1); t.style.setProperty("--r", "0deg");
+    const t = ticketEl(a, -1, qMeta(cur())); t.style.setProperty("--r", "0deg");
     const act = el("div", "ov-actions");
     const hide = el("button", "pill", "Ticket ausblenden");
     hide.onclick = () => { mod("del", {id:a.id}); closeOverlay(); };
@@ -973,7 +1232,7 @@ function startTeacher(){
     const close = el("button", "pill primary", "Schließen"); close.onclick = closeOverlay;
     head.append(clear, close); sh.appendChild(head);
     const list = [];
-    if (R) list.push({code:R.code, created:R.created, current:true, questions:R.questions.map(q => ({text:q.text, answers:q.answers.filter(a => !q.hidden.includes(a.id)).map(a => a.text)}))});
+    if (R) list.push({code:R.code, created:R.created, current:true, questions:R.questions.map(histQ)});
     (store.get("et-history") || []).forEach(h => list.push(h));
     if (!list.length) sh.appendChild(el("p", "muted", "Noch keine Runden gespeichert."));
     list.forEach(r => {
@@ -981,7 +1240,8 @@ function startTeacher(){
       const d = new Date(r.created);
       box.appendChild(el("div", "meta", d.toLocaleDateString("de-DE", {weekday:"short", day:"2-digit", month:"2-digit"}) + ", " + d.toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"}) + " · Code " + r.code + (r.current ? " · läuft" : "")));
       r.questions.forEach(q => {
-        const b = el("button", "hist-q"); b.append(el("span", null, q.text), el("span", null, q.answers.length + " Tickets"));
+        const m = qMeta(q);
+        const b = el("button", "hist-q"); b.append(el("span", null, q.text), el("span", null, (m.mode === "exit" ? "Exit · " : "") + (m.type !== "text" ? TYPE_NAME[m.type] + " · " : "") + q.answers.length + " Tickets"));
         b.onclick = () => showAnswers(q);
         box.appendChild(b);
       });
@@ -996,9 +1256,11 @@ function startTeacher(){
     const head = el("div", "sheet-head"); head.append(el("h3", null, q.text));
     const back = el("button", "pill", "Zurück"); back.onclick = openHistory;
     head.appendChild(back); sh.appendChild(head);
+    const m = qMeta(q), answers = q.answers.map(a => typeof a === "string" ? {text:a} : a);
+    if (m.type !== "text" && answers.length) { const ch = el("div", "chart"); ch.style.padding = "4px 4px 14px"; sh.appendChild(ch); renderChart(ch, m, answers.filter(a => a.v != null)); }
     const grid = el("div", "tickets"); grid.style.padding = "4px";
-    if (!q.answers.length) sh.appendChild(el("p", "muted", "Keine Tickets."));
-    q.answers.forEach((text, i) => grid.appendChild(ticketEl({id: q.text + i, text, no: i + 1}, -1)));
+    if (!answers.length) sh.appendChild(el("p", "muted", "Keine Tickets."));
+    answers.forEach((a, i) => grid.appendChild(ticketEl({id: q.text + i, text:a.text || "", v:a.v, no: i + 1}, -1, m)));
     sh.appendChild(grid);
     openOverlay(sh);
   }
@@ -1052,7 +1314,7 @@ function startTeacher(){
     mod(cur().closed ? "open" : "close");
   };
   $("nextBtn").onclick = () => showSetup("next");
-  $("randNextBtn").onclick = () => { setQuestion(randomQ()); showLive(); };
+  $("randNextBtn").onclick = () => { const m = qMeta(cur()).mode, it = randomQ(m); setQuestion({text:it.t, mode:m, type:it.y, labels:it.l || defLabels(it.y)}); showLive(); };
   $("fsBtn").onclick = () => { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(()=>{}); };
   $("backBtn").onclick = () => {
     if (!$("setup").classList.contains("hidden") && pickMode === "next") { showLive(); return; }
@@ -1067,8 +1329,12 @@ function startTeacher(){
   }
   function demo(){
     const texts = ["Erst gleichnamig machen, dann rechnen.","Mehr Gruppenarbeit!","Ich bin heute müde, aber gut drauf.","Pizza 🍕","Wie man Brüche kürzt","Dass alle leiser sind, wenn jemand redet.","Keine Ahnung, ich überlege noch.","Ich freue mich auf Sport."];
-    const q = cur();
-    texts.forEach((t, i) => setTimeout(() => addAnswer(q, "demo" + rid(4), t), 200 + i * 300));
+    const q = cur(), type = qMeta(q).type;
+    const notes = ["", "", "Brüche gehen jetzt besser.", "", "Das Kürzen war schwer.", "", "Mehr Beispiele bitte!", ""];
+    texts.forEach((t, i) => setTimeout(() => {
+      if (type === "text") addAnswer(q, "demo" + rid(4), t);
+      else addAnswer(q, "demo" + rid(4), notes[i], type === "ampel" ? [1,1,2,1,3,2,1,2][i] : [4,3,5,2,4,3,4,5][i]);
+    }, 200 + i * 300));
   }
 
   function startTimer(sec){
