@@ -903,12 +903,24 @@ function applyData(d, force){
   const before = JSON.stringify(prefs());
   const en = cleanEntries(d.entries);
   if(en){ entries = en; rebuild(); }
+  const migrated = en ? migrateApps() : false;
   favs = normIds(strList(d.favs) || favs); recent = normIds(strList(d.recent) || recent);
   hiddenW = strList(d.hidden, DEFAULT_ORDER) || hiddenW;
   const o = strList(d.order, DEFAULT_ORDER);
   if(o){ order = [...new Set(o)]; DEFAULT_ORDER.forEach(w=>{ if(!order.includes(w)) order.push(w); }); }
   if(JSON.stringify(prefs()) !== before){ storeAll(); refreshAll(); }
+  if(migrated) queueSync();
   return true;
+}
+/* Einmalige Aufräum-Schritte an den Daten (laufen pro Gerät nur einmal) */
+function migrateApps(){
+  try{ if(localStorage.getItem("lh-mig-1")) return false; localStorage.setItem("lh-mig-1", "1"); }catch(e){ return false; }
+  let changed = false;
+  // „Claude im Lehrerzimmer“ nicht mehr oben bei den Apps zeigen (bleibt im Ordner Werkzeuge)
+  entries.custom.forEach(c=>{ if(/claude im lehrerzimmer/i.test(c.t) && c.dock){ c.dock = false; changed = true; } });
+  Object.values(entries.edits).forEach(c=>{ if(/claude im lehrerzimmer/i.test(c.t) && c.dock){ c.dock = false; changed = true; } });
+  if(changed) rebuild();
+  return changed;
 }
 function queueSync(){
   if(!uid) return;
