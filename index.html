@@ -128,13 +128,15 @@
   /* Zuletzt */
   .recent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:-14px}
   /* Zweite Reihe: links Zuletzt und Apps, rechts Erinnerungen */
-  .row2{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:stretch;margin-top:-8px}
+  .row2{display:block;margin-top:-8px}
   /* Die Erinnerungen nehmen genau die Höhe der Apps ein, mehr Punkte laufen in die Scroll-Leiste */
-  .todo-cell{position:relative;min-height:150px}
-  .todo-cell > .todo{position:absolute;inset:0}
+  /* Erinnerungen als Kachel im Fächer-Raster: gleiche Höhe wie die Ordner, zwei Spalten breit */
+  .fold-items{display:contents}
+  .todo-cell{position:relative;grid-column:span 2;min-height:208px}
+  .todo-cell > .todo{position:absolute;inset:0;border-radius:26px}
   .row2-l{display:flex;flex-direction:column;gap:30px;min-width:0}
   .row2.notodo{grid-template-columns:minmax(0,1fr)}
-  @media (max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}.todo-cell{order:2;min-height:0}.todo-cell > .todo{position:relative;inset:auto}.tlist{max-height:260px}}
+  @media (max-width:560px){.todo-cell{min-height:0}.todo-cell > .todo{position:relative;inset:auto;border-radius:22px}.tlist{max-height:240px}}
 
   /* Erinnerungen */
   .todo{position:relative;padding:12px 16px 4px;border-radius:26px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);display:flex;flex-direction:column}
@@ -172,9 +174,11 @@
   .tadd input::placeholder{color:var(--muted)}
   .tdbtn{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--hair);background:var(--row);color:var(--muted);font-size:12.5px;cursor:pointer;white-space:nowrap}
   .tdbtn.set{color:var(--focus);border-color:color-mix(in srgb,var(--focus) 40%,transparent)}
-  .tdmenu{position:absolute;right:14px;bottom:52px;z-index:5;min-width:170px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--hair);box-shadow:var(--shadow)}
+  .tdmenu{position:absolute;right:14px;bottom:46px;z-index:20;min-width:190px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--hair);box-shadow:var(--shadow)}
   .tdmenu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:9px;background:none;font-size:14px;cursor:pointer}
-  .tdmenu button:hover{background:var(--row-hover)}
+  .tdmenu button:hover,.tdpick:hover{background:var(--row-hover)}
+  .tdpick{display:flex;flex-direction:column;gap:6px;padding:9px 12px;border-radius:9px;font-size:14px;cursor:pointer;border-top:1px solid var(--hair);margin-top:4px}
+  .tdpick input{font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--hair);border-radius:8px;padding:6px 8px;color-scheme:inherit}
   .tundo{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:7px 12px;border-radius:12px;background:var(--row);margin:4px 0 4px;white-space:nowrap;overflow:hidden}
   .tundo span{overflow:hidden;text-overflow:ellipsis}
   .tundo button{border:0;background:none;color:var(--focus);font-weight:600;font-size:13px;cursor:pointer;padding:0}
@@ -391,30 +395,33 @@
         <div class="apps" id="apps"></div>
       </section>
     </div>
-    <div class="todo-cell" id="todoCell">
-    <section class="todo blk" id="todoBlk" aria-labelledby="todoLbl">
-      <button class="rm" type="button" data-rm="todo" aria-label="Erinnerungen ausblenden">−</button>
-      <div class="todo-h"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><b id="todoLbl">Erinnerungen</b><span class="cnt" id="tCount">0</span></div>
-      <div class="tlist" id="tList"></div>
-      <div class="tundo" id="tUndo" hidden><span id="tUndoTxt">Erledigt</span><button type="button" id="tUndoBtn">Rückgängig</button></div>
-      <div class="tadd">
-        <span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-        <input id="tIn" type="text" maxlength="200" placeholder="Neue Erinnerung" autocomplete="off" aria-label="Neue Erinnerung">
-        <button class="tdbtn" id="tDateBtn" type="button" aria-haspopup="menu" title="Datum (freiwillig)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="tDateLbl">Datum</span></button>
-      </div>
-      <div class="tdmenu" id="tDateMenu" role="menu" hidden>
-        <button type="button" data-tdate="0">Heute</button>
-        <button type="button" data-tdate="1">Morgen</button>
-        <button type="button" data-tdate="7">In einer Woche</button>
-        <button type="button" data-tdate="">Ohne Datum</button>
-      </div>
-    </section>
-    </div>
   </div>
 
   <section aria-labelledby="foldLbl">
     <h2 class="lbl" id="foldLbl">Fächer</h2>
-    <div class="folders" id="bento"></div>
+    <div class="folders" id="foldGrid">
+      <div class="fold-items" id="bento"></div>
+      <div class="todo-cell" id="todoCell">
+      <section class="todo blk" id="todoBlk" aria-labelledby="todoLbl">
+        <button class="rm" type="button" data-rm="todo" aria-label="Erinnerungen ausblenden">−</button>
+        <div class="todo-h"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><b id="todoLbl">Erinnerungen</b><span class="cnt" id="tCount">0</span></div>
+        <div class="tlist" id="tList"></div>
+        <div class="tundo" id="tUndo" hidden><span id="tUndoTxt">Erledigt</span><button type="button" id="tUndoBtn">Rückgängig</button></div>
+        <div class="tadd">
+          <span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+          <input id="tIn" type="text" maxlength="200" placeholder="Neue Erinnerung" autocomplete="off" aria-label="Neue Erinnerung">
+          <button class="tdbtn" id="tDateBtn" type="button" aria-haspopup="menu" title="Datum (freiwillig)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="tDateLbl">Datum</span></button>
+        </div>
+        <div class="tdmenu" id="tDateMenu" role="menu" hidden>
+          <button type="button" data-tdate="0">Heute</button>
+          <button type="button" data-tdate="1">Morgen</button>
+          <button type="button" data-tdate="7">In einer Woche</button>
+          <button type="button" data-tdate="">Ohne Datum</button>
+        <label class="tdpick"><span>Datum wählen …</span><input type="date" id="tDatePick" aria-label="Datum wählen"></label>
+        </div>
+      </section>
+      </div>
+    </div>
     <p class="fnote" id="fnote" hidden></p>
   </section>
 
@@ -690,7 +697,7 @@ let todoDate = "", undoItem = null, undoTimer = 0;
 const sortedTodos = () => [...todos.filter(t=>t.d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0), ...todos.filter(t=>!t.d)];
 function renderTodo(){
   const on = !hiddenW.includes("todo");
-  $("todoCell").hidden = !on; $("row2").classList.toggle("notodo", !on);
+  $("todoCell").hidden = !on;
   if(!on) return;
   $("tCount").textContent = todos.length;
   const list = $("tList");
@@ -734,7 +741,12 @@ function completeTodo(id){
   }, 1000);
 }
 $("tIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); addTodo(); } });
-$("tDateBtn").addEventListener("click", e=>{ e.stopPropagation(); $("tDateMenu").hidden = !$("tDateMenu").hidden; });
+$("tDateBtn").addEventListener("click", e=>{ e.stopPropagation(); $("tDatePick").value = todoDate || ""; $("tDatePick").min = isoDay(new Date()); $("tDateMenu").hidden = !$("tDateMenu").hidden; });
+$("tDatePick").addEventListener("click", e=>{ try{ e.target.showPicker(); }catch(_){} });
+$("tDatePick").addEventListener("change", e=>{
+  if(!e.target.value) return;
+  setTodoDate(e.target.value); $("tDateMenu").hidden = true; $("tIn").focus();
+});
 $("tDateMenu").addEventListener("click", e=>{
   const b = e.target.closest("[data-tdate]"); if(!b) return;
   setTodoDate(b.dataset.tdate === "" ? "" : dayPlus(+b.dataset.tdate));
