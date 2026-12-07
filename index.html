@@ -126,21 +126,32 @@
   .flist .more{color:var(--dim);font-size:12.5px;padding-left:21px}
 
   /* Zuletzt */
-  .recent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+  .recent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:-14px}
   /* Zweite Reihe: links Zuletzt und Apps, rechts Erinnerungen */
-  .row2{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:start;margin-top:-10px}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:stretch;margin-top:-8px}
+  /* Die Erinnerungen nehmen genau die Höhe der Apps ein, mehr Punkte laufen in die Scroll-Leiste */
+  .todo-cell{position:relative;min-height:150px}
+  .todo-cell > .todo{position:absolute;inset:0}
   .row2-l{display:flex;flex-direction:column;gap:30px;min-width:0}
   .row2.notodo{grid-template-columns:minmax(0,1fr)}
-  @media (max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}.todo{order:2}}
+  @media (max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}.todo-cell{order:2;min-height:0}.todo-cell > .todo{position:relative;inset:auto}.tlist{max-height:260px}}
 
   /* Erinnerungen */
-  .todo{position:relative;padding:18px 18px 10px;border-radius:26px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);display:flex;flex-direction:column}
-  .todo-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .todo-h .ti{width:30px;height:30px;border-radius:50%;background:var(--focus);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
-  .todo-h b{flex:1;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em}
-  .todo-h .cnt{font-family:var(--display);font-size:28px;font-weight:700;color:var(--focus);font-variant-numeric:tabular-nums;line-height:1}
-  .tlist{display:flex;flex-direction:column;max-height:312px;overflow:auto;margin:0 -6px;padding:0 6px}
-  .trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;padding:9px 0;border-bottom:1px solid var(--hair);max-height:140px;transition:opacity .3s ease,max-height .35s ease,padding .35s ease,border-color .35s}
+  .todo{position:relative;padding:12px 16px 4px;border-radius:26px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);display:flex;flex-direction:column}
+  .todo-h{display:flex;align-items:center;gap:9px;margin-bottom:2px;flex:none}
+  .todo-h .ti{width:26px;height:26px;border-radius:50%;background:var(--focus);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+  .todo-h b{flex:1;font-family:var(--display);font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+  .todo-h .cnt{font-family:var(--display);font-size:24px;font-weight:700;color:var(--focus);font-variant-numeric:tabular-nums;line-height:1}
+  .tlist{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px 0 0;padding:0 8px 0 0;
+    scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 32%,transparent) transparent}
+  .tlist{--ft:#000;--fb:#000;-webkit-mask-image:linear-gradient(to bottom,var(--ft),#000 16px,#000 calc(100% - 20px),var(--fb));mask-image:linear-gradient(to bottom,var(--ft),#000 16px,#000 calc(100% - 20px),var(--fb))}
+  .tlist.fade-b{--fb:transparent}
+  .tlist.fade-t{--ft:transparent}
+  .todo.undo .tadd{display:none}
+  .tlist::-webkit-scrollbar{width:6px}
+  .tlist::-webkit-scrollbar-track{background:transparent}
+  .tlist::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 32%,transparent);border-radius:3px}
+  .trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;padding:7px 0;border-bottom:1px solid var(--hair);max-height:140px;transition:opacity .3s ease,max-height .35s ease,padding .35s ease,border-color .35s}
   .trow:last-child{border-bottom-color:transparent}
   .tchk{width:22px;height:22px;border-radius:50%;border:1.8px solid var(--dim);background:none;cursor:pointer;display:grid;place-items:center;margin-top:1px;padding:0;color:transparent;font-size:13px;transition:background .2s,border-color .2s,transform .15s}
   .tchk:hover{border-color:var(--focus)}
@@ -154,8 +165,8 @@
   .tdate{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .tdate.today{color:var(--focus)}
   .tdate.late{color:var(--danger)}
-  .tempty{font-size:14px;color:var(--muted);padding:12px 0 14px;display:flex;align-items:center;gap:8px}
-  .tadd{display:flex;align-items:center;gap:10px;padding:10px 0 6px;border-top:1px solid var(--hair);margin-top:2px}
+  .tempty{font-size:14px;color:var(--muted);padding:8px 0;display:flex;align-items:center;gap:8px}
+  .tadd{display:flex;align-items:center;gap:10px;padding:6px 0 4px;border-top:1px solid var(--hair);margin-top:2px;flex:none}
   .tadd .plus{width:22px;height:22px;border-radius:50%;background:var(--focus);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
   .tadd input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:14.5px;color:var(--ink);outline:none;padding:4px 0}
   .tadd input::placeholder{color:var(--muted)}
@@ -164,7 +175,8 @@
   .tdmenu{position:absolute;right:14px;bottom:52px;z-index:5;min-width:170px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--hair);box-shadow:var(--shadow)}
   .tdmenu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:9px;background:none;font-size:14px;cursor:pointer}
   .tdmenu button:hover{background:var(--row-hover)}
-  .tundo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:8px 12px;border-radius:12px;background:var(--row);margin:4px 0 6px}
+  .tundo{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:7px 12px;border-radius:12px;background:var(--row);margin:4px 0 4px;white-space:nowrap;overflow:hidden}
+  .tundo span{overflow:hidden;text-overflow:ellipsis}
   .tundo button{border:0;background:none;color:var(--focus);font-weight:600;font-size:13px;cursor:pointer;padding:0}
   .recent > span{color:var(--dim);font-weight:500;margin-right:4px}
   .recent a{padding:7px 14px;border-radius:999px;background:var(--field);border:1px solid var(--hair)}
@@ -364,19 +376,22 @@
     <div class="tools">
       <span class="sync" id="sync" data-state="loading" role="status" title="Speicherstatus"><i></i><span id="syncText">Verbinde …</span></span>
       <button class="pill" id="openSearch" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>Suchen <kbd>/</kbd></button>
+      <button class="pill round" id="fsBtn" type="button" aria-label="Vollbild" title="Vollbild (Taste F)"></button>
       <button class="pill round" id="themeBtn" type="button" aria-label="Hell oder dunkel"></button>
       <button class="pill" id="editBtn" type="button" aria-pressed="false">Anpassen</button>
     </div>
   </header>
 
+  <nav class="recent blk" id="recentBlk" aria-label="Zuletzt geöffnet"></nav>
+
   <div class="row2" id="row2">
     <div class="row2-l">
-      <nav class="recent blk" id="recentBlk" aria-label="Zuletzt geöffnet"></nav>
       <section aria-labelledby="appsLbl">
         <h2 class="lbl" id="appsLbl">Apps und Favoriten</h2>
         <div class="apps" id="apps"></div>
       </section>
     </div>
+    <div class="todo-cell" id="todoCell">
     <section class="todo blk" id="todoBlk" aria-labelledby="todoLbl">
       <button class="rm" type="button" data-rm="todo" aria-label="Erinnerungen ausblenden">−</button>
       <div class="todo-h"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><b id="todoLbl">Erinnerungen</b><span class="cnt" id="tCount">0</span></div>
@@ -394,6 +409,7 @@
         <button type="button" data-tdate="">Ohne Datum</button>
       </div>
     </section>
+    </div>
   </div>
 
   <section aria-labelledby="foldLbl">
@@ -674,7 +690,7 @@ let todoDate = "", undoItem = null, undoTimer = 0;
 const sortedTodos = () => [...todos.filter(t=>t.d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0), ...todos.filter(t=>!t.d)];
 function renderTodo(){
   const on = !hiddenW.includes("todo");
-  $("todoBlk").hidden = !on; $("row2").classList.toggle("notodo", !on);
+  $("todoCell").hidden = !on; $("row2").classList.toggle("notodo", !on);
   if(!on) return;
   $("tCount").textContent = todos.length;
   const list = $("tList");
@@ -684,7 +700,12 @@ function renderTodo(){
     return `<div class="trow" data-tid="${t.id}"><button class="tchk" type="button" data-tdone="${t.id}" aria-label="Als erledigt markieren: ${esc(t.t)}">${ico("check")}</button>
       <div><div class="ttx" contenteditable="plaintext-only" spellcheck="false" data-tedit="${t.id}">${esc(t.t)}</div>${dl?`<span class="tdate ${dl.c}">${esc(dl.t)}</span>`:""}</div></div>`;
   }).join("") : `<div class="tempty">Alles erledigt. Neue Punkte trägst du unten ein.</div>`;
+  requestAnimationFrame(todoFade);
 }
+/* Unten ausblenden, solange weitere Punkte darunter liegen */
+function todoFade(){ const l = $("tList"); l.classList.toggle("fade-b", l.scrollHeight - l.scrollTop - l.clientHeight > 4); l.classList.toggle("fade-t", l.scrollTop > 4); }
+$("tList").addEventListener("scroll", todoFade, {passive:true});
+window.addEventListener("resize", todoFade);
 function saveTodos(){ save("lh-todos", todos); }
 function addTodo(){
   const v = $("tIn").value.trim().slice(0,200); if(!v) return;
@@ -708,8 +729,8 @@ function completeTodo(id){
     undoItem = {item:todos[i], i};
     todos.splice(i,1); saveTodos(); renderTodo();
     $("tUndoTxt").textContent = "Erledigt: " + (undoItem.item.t.length > 28 ? undoItem.item.t.slice(0,28) + "…" : undoItem.item.t);
-    $("tUndo").hidden = false;
-    clearTimeout(undoTimer); undoTimer = setTimeout(()=>{ $("tUndo").hidden = true; undoItem = null; }, 6000);
+    $("tUndo").hidden = false; $("todoBlk").classList.add("undo");
+    clearTimeout(undoTimer); undoTimer = setTimeout(()=>{ $("tUndo").hidden = true; $("todoBlk").classList.remove("undo"); undoItem = null; }, 6000);
   }, 1000);
 }
 $("tIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); addTodo(); } });
@@ -723,7 +744,7 @@ document.addEventListener("click", e=>{ if(!e.target.closest("#tDateMenu, #tDate
 $("tUndoBtn").addEventListener("click", ()=>{
   if(!undoItem) return;
   todos.splice(Math.min(undoItem.i, todos.length), 0, undoItem.item);
-  undoItem = null; $("tUndo").hidden = true; clearTimeout(undoTimer);
+  undoItem = null; $("tUndo").hidden = true; $("todoBlk").classList.remove("undo"); clearTimeout(undoTimer);
   saveTodos(); renderTodo();
 });
 $("tList").addEventListener("click", e=>{
@@ -755,6 +776,35 @@ function applyTheme(t){
 }
 let theme = (()=>{ try{ return localStorage.getItem("lh-theme") === "light" ? "light" : "dark"; }catch(e){ return "dark"; } })();
 applyTheme(theme);
+/* Vollbild, wenn der Browser es kann */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function fsIcon(){
+  const on = !!fsEl();
+  $("fsBtn").innerHTML = on
+    ? `<svg class="i" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>`
+    : `<svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
+  $("fsBtn").setAttribute("aria-label", on ? "Vollbild beenden" : "Vollbild");
+  $("fsBtn").title = on ? "Vollbild beenden (Taste F oder Esc)" : "Vollbild (Taste F)";
+  $("fsBtn").setAttribute("aria-pressed", on);
+}
+function toggleFullscreen(){
+  const d = document, el = d.documentElement;
+  if(fsEl()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if(r && r.catch) r.catch(()=>{}); }
+}
+if(document.fullscreenEnabled || document.webkitFullscreenEnabled){
+  fsIcon();
+  $("fsBtn").addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", fsIcon);
+  document.addEventListener("webkitfullscreenchange", fsIcon);
+  document.addEventListener("keydown", e=>{
+    if(e.key.toLowerCase() !== "f" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+    if(!$("formScrim").hidden || !$("spotScrim").hidden) return;
+    e.preventDefault(); toggleFullscreen();
+  });
+} else $("fsBtn").hidden = true;
+
 $("themeBtn").addEventListener("click", ()=>{
   theme = theme === "light" ? "dark" : "light";
   try{ localStorage.setItem("lh-theme", theme); }catch(e){}
