@@ -1,0 +1,24 @@
+name: Supabase wach halten
+
+# Fragt alle drei Tage kurz die Datenbank an, damit das kostenlose Projekt
+# in den Ferien nicht pausiert wird. Liest die Zugangsdaten aus config.js.
+on:
+  schedule:
+    - cron: "23 5 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datenbank anfragen
+        run: |
+          URL=$(grep -oE 'supabaseUrl:[[:space:]]*"[^"]+"' config.js | sed -E 's/.*"([^"]+)"/\1/')
+          KEY=$(grep -oE 'supabaseKey:[[:space:]]*"[^"]+"' config.js | sed -E 's/.*"([^"]+)"/\1/')
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "config.js ist noch nicht ausgefüllt, nichts zu tun."
+            exit 0
+          fi
+          curl -fsS "$URL/rest/v1/prefs?select=user_id&limit=1" -H "apikey: $KEY" > /dev/null
+          echo "Supabase erfolgreich angefragt."
