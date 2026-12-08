@@ -473,6 +473,7 @@
   .wk-tx p{margin:3px 0 0;font-size:14.5px;color:var(--muted);line-height:1.45}
   .wk-tx p b{color:var(--ink);font-weight:600}
   .aurora i{transition:background-color 4s ease}
+  .hidnote{display:flex;align-items:center;gap:8px;margin:22px 0 0;font-size:14px;color:var(--muted)}
   @media (max-width:560px){ .nmain b{font-size:21px} .nchip{max-width:100%} #focusBtn small{display:none} }
 </style>
 <script>try{var m=localStorage.getItem("lh-theme");document.documentElement.dataset.theme=(m==="light"||m==="dark")?m:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
@@ -1309,7 +1310,7 @@ function renderSheet(id){
   const list = filter==="alle" ? all : all.filter(i=>i.k===filter);
   const groups = [...new Set(list.map(i=>i.g))];
   let h = `<div class="fhead" style="--c:var(--c-${id})">
-      <h2 tabindex="-1"><i></i>${s.name}<small>${all.length ? all.length+(all.length===1?" Eintrag":" Einträge") : "Noch leer"}</small></h2>
+      <h2 tabindex="-1"><i></i>${s.name}<small>${all.length ? all.length+(all.length===1?" Eintrag":" Einträge") : (every.length ? "Im Unterricht ausgeblendet" : "Noch leer")}</small></h2>
       <button class="fbtn" type="button" data-fedit aria-pressed="${folderEdit}">${folderEdit ? "Fertig" : "Bearbeiten"}</button>
       <button class="fbtn x" type="button" data-close aria-label="Ordner schließen">${ico("x")}</button></div>`;
   if(kinds.length>1) h += `<div class="seg" role="group" aria-label="Filter">${["alle",...kinds].map(k=>
@@ -1322,7 +1323,7 @@ function renderSheet(id){
   if(!groups.length) h += `<div class="igrid" style="margin-top:20px">${addTile}</div>`;
   const gone = entries.removed.filter(rid=>baseSubject(rid)===id).length;
   if(gone) h += `<div class="restore"><button type="button" data-restore="${id}">${gone===1?"1 gelöschten Eintrag":gone+" gelöschte Einträge"} wiederherstellen</button></div>`;
-  if(every.length > all.length) h += `<p class="fnote">${every.length - all.length === 1 ? "1 Eintrag ist" : (every.length - all.length) + " Einträge sind"} im Fokus „Unterricht“ ausgeblendet.</p>`;
+  if(every.length > all.length) h += `<p class="hidnote">${ico("tafel")} ${every.length - all.length === 1 ? "1 Eintrag ist" : (every.length - all.length) + " Einträge sind"} im Fokus „Unterricht“ ausgeblendet.</p>`;
   $("sheet").innerHTML = h;
   $("sheet").classList.toggle("edit", folderEdit);
   $("sheet").setAttribute("aria-label", s.name);
