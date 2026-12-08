@@ -35,9 +35,9 @@
     color-scheme:light;
   }
   :root{
-    --g-wat:linear-gradient(160deg,#ffb07a,#e2561e); --g-mathe:linear-gradient(160deg,#5fe3b4,#0f8c6c);
-    --g-englisch:linear-gradient(160deg,#7fd6ff,#1a78c9); --g-deutsch:linear-gradient(160deg,#d3a9ff,#7c4fe0);
-    --g-sport:linear-gradient(160deg,#ff94a4,#d9344f); --g-werkzeuge:linear-gradient(160deg,#a5b0ff,#5257d9);
+    --g-wat:linear-gradient(160deg,#ff9a5c,#d24a14); --g-mathe:linear-gradient(160deg,#2fbf94,#0b7a5d);
+    --g-englisch:linear-gradient(160deg,#4cb8f0,#1565b0); --g-deutsch:linear-gradient(160deg,#b98aff,#6c3fd6);
+    --g-sport:linear-gradient(160deg,#ff7088,#c92a45); --g-werkzeuge:linear-gradient(160deg,#8a96ff,#4549c9);
   }
 
   *{box-sizing:border-box}
@@ -68,9 +68,9 @@
   .greet{margin-top:10px;font-size:16px;color:var(--muted)}
   .greet b{color:var(--ink);font-weight:600}
   .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .pill{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:var(--field);border:1px solid var(--hair);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:pointer;color:var(--muted);font-size:14px}
+  .pill{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--field);border:1px solid var(--hair);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:pointer;color:var(--muted);font-size:14px}
   .pill:hover{color:var(--ink)}
-  .pill.round{width:42px;padding:0;justify-content:center;font-size:18px}
+  .pill.round{width:44px;padding:0;justify-content:center;font-size:18px}
   #openSearch{min-width:200px}
   kbd{font-family:var(--body);font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid var(--hair);color:var(--muted);margin-left:auto}
   #editBtn{color:var(--ink);font-weight:500}
@@ -80,7 +80,7 @@
   .sync[data-state="on"] i{background:#30d158}
   .sync[data-state="loading"] i{background:#ff9f0a}
   .sync[data-state="stale"] i,.sync[data-state="error"] i{background:#ff453a}
-  .sync[data-state="on"] span{display:none}
+  .sync[data-state="on"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
   .lbl{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
   .blk{position:relative}
@@ -101,12 +101,13 @@
   .app-tafel{--ag:linear-gradient(160deg,#3c3c43,#151518)}
   :root[data-theme="light"] .app-tafel{--ag:linear-gradient(160deg,#4a4a52,#1d1d22)}
   .app-bolt{--ag:linear-gradient(160deg,#8a7cff,#4632c9)}
-  .app-ticket{--ag:linear-gradient(160deg,#3ed6b8,#0f7f6e)}
-  .app-spark{--ag:linear-gradient(160deg,#ffa166,#d94a1e)}
+  .app-ticket{--ag:linear-gradient(160deg,#26b89b,#0b6e5f)}
+  .app-spark{--ag:linear-gradient(160deg,#ff8a4c,#cc4416)}
 
   /* Ordner */
   .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
   .folder{position:relative;text-align:left;padding:18px;border-radius:26px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
+  .folder:active{transform:scale(.98)}
   .folder:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 0 44px color-mix(in srgb,var(--c) calc(var(--glow)*60%),transparent)}
   .fprev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:96px}
   .fprev i{height:44px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:#fff;font-size:18px}
@@ -120,9 +121,10 @@
   .fic{width:52px;height:52px;border-radius:15px;background:var(--g);display:grid;place-items:center;color:#fff;font-size:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px color-mix(in srgb,var(--c) 32%,transparent)}
   .fic svg.i{stroke-width:1.8}
   .ftx{display:flex;flex-direction:column;gap:2px}
-  .flist{display:flex;flex-direction:column;gap:7px;margin-top:auto;min-width:0}
+  .flist{display:flex;flex-direction:column;gap:7px;margin-top:2px;min-width:0}
   .flist span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .flist span svg{color:var(--c);font-size:13px;flex:none}
+  .flist em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .flist .more{color:var(--dim);font-size:12.5px;padding-left:21px}
 
   /* Zuletzt */
@@ -137,6 +139,8 @@
   .fsec > .folders{grid-column:1 / 4;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
   .todo-cell{position:relative;min-height:208px}
   .todo-cell > .todo{position:absolute;inset:0;border-radius:26px}
+  .todo-cell.is-empty{min-height:0;align-self:start}
+  .todo-cell.is-empty > .todo{position:relative;inset:auto}
   @media (max-width:980px){.fsec{grid-template-columns:repeat(3,minmax(0,1fr))}.fsec > .folders{grid-column:1 / 3;grid-template-columns:repeat(2,minmax(0,1fr))}}
   .row2-l{display:flex;flex-direction:column;gap:30px;min-width:0}
   .row2.notodo{grid-template-columns:minmax(0,1fr)}
@@ -190,7 +194,7 @@
   .tundo span{overflow:hidden;text-overflow:ellipsis}
   .tundo button{border:0;background:none;color:var(--focus);font-weight:600;font-size:13px;cursor:pointer;padding:0}
   .recent > span{color:var(--dim);font-weight:500;margin-right:4px}
-  .recent a{padding:7px 14px;border-radius:999px;background:var(--field);border:1px solid var(--hair)}
+  .recent a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;background:var(--field);border:1px solid var(--hair)}
   .recent a:hover{background:var(--row-hover)}
 
   /* Anpassen */
@@ -345,10 +349,10 @@
   .fhead h2{margin:0;font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.025em;display:flex;align-items:center;gap:12px;flex:1 1 auto}
   .fhead h2 i{width:14px;height:14px;border-radius:5px;background:var(--c)}
   .fhead small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
-  .fbtn{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--row);color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .fbtn{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--row);color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
   .fbtn:hover{background:var(--row-hover)}
   .fbtn[aria-pressed="true"]{background:var(--focus);border-color:transparent;color:#fff}
-  .fbtn.x{width:36px;padding:0;justify-content:center;border:0}
+  .fbtn.x{width:40px;padding:0;justify-content:center;border:0}
   .sheet .seg{margin-top:18px}
   .glabel{margin:24px 2px 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
   .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 12px}
@@ -362,7 +366,7 @@
   .itile .favdot{position:absolute;top:-2px;left:16px;color:var(--star);font-size:15px}
   .iacts{display:none;gap:4px}
   .sheet.edit .iacts{display:flex}
-  .iacts button{width:32px;height:32px;border-radius:50%;border:1px solid var(--hair);background:var(--row);color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0}
+  .iacts button{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);background:var(--row);color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0}
   .iacts button:hover{color:var(--ink);background:var(--row-hover)}
   .iacts .star.on{color:var(--star)}
   .iacts .star.on svg{fill:currentColor}
@@ -376,8 +380,31 @@
     .igrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:18px 6px}
     .itile .ic{width:58px;height:58px;border-radius:15px;font-size:24px}
   }
+
+  /* Bedienungshilfen des Geräts */
+  @media (prefers-reduced-transparency: reduce){
+    :root{--card:#17171b;--field:#1c1c21;--panel:#1c1c21;--glass-strong:#1c1c21}
+    :root[data-theme="light"]{--card:#ffffff;--field:#ffffff;--panel:#ffffff;--glass-strong:#ffffff}
+    .folder,.todo,.pill,.sheet,.tray,.spot,.form,.gcard,.scrim{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    .aurora{display:none}
+  }
+  @media (prefers-contrast: more){
+    :root{--hair:rgba(255,255,255,.42);--card-b:rgba(255,255,255,.5);--muted:#d1d1d6;--dim:#c7c7cc}
+    :root[data-theme="light"]{--hair:rgba(0,0,0,.45);--card-b:rgba(0,0,0,.5);--muted:#3a3a3c;--dim:#3a3a3c}
+  }
+  /* Größere Trefferflächen für kleine Knöpfe */
+  .rm::after,.tdbtn::after,.tchk::after{content:"";position:absolute;inset:-9px}
+  .tdbtn,.tchk{position:relative}
+  /* Ordner öffnet sich aus seiner Kachel und schließt dorthin zurück */
+  .sheet{animation:fopen .34s cubic-bezier(.2,.9,.25,1)}
+  @keyframes fopen{from{transform:scale(.55);opacity:0}}
+  #sheetScrim.closing{animation:fadeout .22s ease forwards}
+  #sheetScrim.closing .sheet{animation:fclose .22s cubic-bezier(.4,0,1,1) forwards}
+  @keyframes fclose{to{transform:scale(.55);opacity:0}}
+  @keyframes fadeout{to{opacity:0}}
+  .fhead h2:focus{outline:none}
 </style>
-<script>try{if(localStorage.getItem("lh-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{var m=localStorage.getItem("lh-theme");document.documentElement.dataset.theme=(m==="light"||m==="dark")?m:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -666,7 +693,7 @@ function renderHome(){
   const empty = subs.filter(id=>!ITEMS.some(i=>i.s===id));
   $("bento").innerHTML = subs.filter(id=>!empty.includes(id) || editing).map(id=>{
     const s = subj(id), list = ITEMS.filter(i=>i.s===id), n = list.length;
-    const prev = list.slice(0,3).map(i=>`<span>${icoOf(i)}${esc(i.t)}</span>`).join("") + (n>3 ? `<span class="more">+ ${n-3} weitere</span>` : "");
+    const prev = list.slice(0,2).map(i=>`<span>${icoOf(i)}<em>${esc(i.t)}</em></span>`).join("") + (n>2 ? `<span class="more">+ ${n-2} weitere</span>` : "");
     return `<a class="folder" data-w="${id}" draggable="false" href="#${id}" style="--c:var(--c-${id});--g:var(--g-${id})">${rm(id)}
       <span class="fic">${ico(id)}</span>
       <span class="ftx"><b>${s.name}</b><small>${n ? n+(n===1?" Eintrag":" Einträge") : "Noch leer"}</small></span>
@@ -706,7 +733,8 @@ function renderTodo(){
   const on = !hiddenW.includes("todo");
   $("todoCell").hidden = !on;
   if(!on) return;
-  $("tCount").textContent = todos.length;
+  $("tCount").textContent = todos.length; $("tCount").hidden = !todos.length;
+  $("todoCell").classList.toggle("is-empty", !todos.length);
   const list = $("tList");
   if(list.contains(document.activeElement)) return; // nicht stören, während ein Text bearbeitet wird
   list.innerHTML = todos.length ? sortedTodos().map(t=>{
@@ -783,18 +811,26 @@ $("tList").addEventListener("focusout", e=>{
   setTimeout(renderTodo);
 });
 
-/* Hell und dunkel, gemerkt pro Gerät */
-function applyTheme(t){
+/* Hell und dunkel: Automatisch folgt dem Gerät, Hell und Dunkel legen fest. Gemerkt pro Gerät. */
+const THEME_NEXT = {auto:"light", light:"dark", dark:"auto"};
+const THEME_NAME = {auto:"Automatisch", light:"Hell", dark:"Dunkel"};
+const THEME_ICON = {
+  auto:`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>`,
+  light:`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>`,
+  dark:`<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`
+};
+const sysLight = matchMedia("(prefers-color-scheme: light)");
+function applyTheme(mode){
+  const t = mode === "auto" ? (sysLight.matches ? "light" : "dark") : mode;
   document.documentElement.dataset.theme = t;
-  const light = t === "light";
-  $("themeBtn").innerHTML = light
-    ? `<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`
-    : `<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>`;
-  $("themeBtn").setAttribute("aria-label", light ? "Dunkel stellen" : "Hell stellen");
-  $("themeBtn").title = light ? "Dunkel stellen" : "Hell stellen";
+  $("themeBtn").innerHTML = THEME_ICON[mode];
+  const label = `Darstellung: ${THEME_NAME[mode]}. Wechseln zu ${THEME_NAME[THEME_NEXT[mode]]}`;
+  $("themeBtn").setAttribute("aria-label", label);
+  $("themeBtn").title = label;
 }
-let theme = (()=>{ try{ return localStorage.getItem("lh-theme") === "light" ? "light" : "dark"; }catch(e){ return "dark"; } })();
+let theme = (()=>{ try{ const m = localStorage.getItem("lh-theme"); return m === "light" || m === "dark" ? m : "auto"; }catch(e){ return "auto"; } })();
 applyTheme(theme);
+sysLight.addEventListener("change", ()=>{ if(theme === "auto") applyTheme(theme); });
 /* Vollbild, wenn der Browser es kann */
 const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
 function fsIcon(){
@@ -825,8 +861,8 @@ if(document.fullscreenEnabled || document.webkitFullscreenEnabled){
 } else $("fsBtn").hidden = true;
 
 $("themeBtn").addEventListener("click", ()=>{
-  theme = theme === "light" ? "dark" : "light";
-  try{ localStorage.setItem("lh-theme", theme); }catch(e){}
+  theme = THEME_NEXT[theme];
+  try{ if(theme === "auto") localStorage.removeItem("lh-theme"); else localStorage.setItem("lh-theme", theme); }catch(e){}
   applyTheme(theme);
 });
 
@@ -943,7 +979,7 @@ function renderSheet(id){
   const list = filter==="alle" ? all : all.filter(i=>i.k===filter);
   const groups = [...new Set(list.map(i=>i.g))];
   let h = `<div class="fhead" style="--c:var(--c-${id})">
-      <h2><i></i>${s.name}<small>${all.length ? all.length+(all.length===1?" Eintrag":" Einträge") : "Noch leer"}</small></h2>
+      <h2 tabindex="-1"><i></i>${s.name}<small>${all.length ? all.length+(all.length===1?" Eintrag":" Einträge") : "Noch leer"}</small></h2>
       <button class="fbtn" type="button" data-fedit aria-pressed="${folderEdit}">${folderEdit ? "Fertig" : "Bearbeiten"}</button>
       <button class="fbtn x" type="button" data-close aria-label="Ordner schließen">${ico("x")}</button></div>`;
   if(kinds.length>1) h += `<div class="seg" role="group" aria-label="Filter">${["alle",...kinds].map(k=>
@@ -960,12 +996,31 @@ function renderSheet(id){
   $("sheet").classList.toggle("edit", folderEdit);
   $("sheet").setAttribute("aria-label", s.name);
 }
+let lastFolder = null, closeTimer = 0;
+function setInert(on){ document.querySelector(".wrap").inert = on; }
 function route(){
-  const id = location.hash.slice(1), open = !!subj(id);
-  if(open){ renderSheet(id); }
-  const was = $("sheetScrim").hidden;
-  $("sheetScrim").hidden = !open;
-  if(open && was){ $("sheet").scrollTop = 0; }
+  const id = location.hash.slice(1), open = !!subj(id), scrim = $("sheetScrim"), was = scrim.hidden;
+  clearTimeout(closeTimer); scrim.classList.remove("closing");
+  if(open){
+    renderSheet(id);
+    if(was){
+      scrim.hidden = false; $("sheet").scrollTop = 0;
+      lastFolder = id;
+      // Aus der angetippten Kachel heraus wachsen
+      const tile = document.querySelector(`.folder[data-w="${id}"]`), sh = $("sheet");
+      if(tile){ const t = tile.getBoundingClientRect(), r = sh.getBoundingClientRect();
+        sh.style.transformOrigin = `${t.left + t.width/2 - r.left}px ${t.top + t.height/2 - r.top}px`; }
+      setInert(true);
+      const h = sh.querySelector("h2"); if(h) h.focus({preventScroll:true});
+    }
+  } else if(!was){
+    // Zur Kachel zurück schließen, danach Fokus zurückgeben
+    scrim.classList.add("closing");
+    closeTimer = setTimeout(()=>{
+      scrim.hidden = true; scrim.classList.remove("closing"); setInert(false);
+      const tile = lastFolder && document.querySelector(`.folder[data-w="${lastFolder}"]`); if(tile) tile.focus({preventScroll:true});
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
+  }
   document.body.style.overflow = (open || !$("spotScrim").hidden || !$("formScrim").hidden) ? "hidden" : "";
 }
 function closeSheet(){ filter = "alle"; folderEdit = false; location.hash = ""; }
@@ -1141,7 +1196,7 @@ const sb = (window.supabase && CFG.supabaseUrl && CFG.supabaseKey)
 let uid = null, who = "", dirty = false, writing = false, writeTimer = 0, lastRemote = "";
 const SYNC_TEXT = {on:"Synchronisiert", loading:"Verbinde …", local:"Nicht angemeldet",
   stale:"Speicher nicht erreichbar, Stand evtl. veraltet", error:"Änderung noch nicht gespeichert", setup:"Einrichtung fehlt"};
-function setSync(s){ $("sync").dataset.state = s; $("syncText").textContent = SYNC_TEXT[s]; }
+function setSync(s){ $("sync").dataset.state = s; $("syncText").textContent = SYNC_TEXT[s]; $("sync").title = SYNC_TEXT[s]; }
 const prefs = () => ({v:1, favs, recent, order, hidden:hiddenW, entries, todos});
 const LOCAL_KEYS = ["lh-favs","lh-recent","lh-order","lh-hidden","lh-entries","lh-todos","lh-uid"];
 function storeAll(){ store("lh-favs", favs); store("lh-recent", recent); store("lh-order", order); store("lh-hidden", hiddenW); store("lh-entries", entries); store("lh-todos", todos); }
