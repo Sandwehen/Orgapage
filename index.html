@@ -403,6 +403,77 @@
   @keyframes fclose{to{transform:scale(.55);opacity:0}}
   @keyframes fadeout{to{opacity:0}}
   .fhead h2:focus{outline:none}
+
+  /* Gleich-Karte */
+  .hleft{display:flex;flex-direction:column;gap:16px;min-width:0;flex:1 1 380px}
+  .now{position:relative;max-width:560px;padding:14px 16px 14px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 75%),var(--card);border:1px solid color-mix(in srgb,var(--c) 30%,var(--card-b));backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);display:flex;flex-direction:column;gap:8px}
+  .now.live{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 12px 40px color-mix(in srgb,var(--c) calc(var(--glow)*55%),transparent)}
+  .ntop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .neye{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .now.live .neye{color:var(--c)}
+  .nedit{width:36px;height:36px;margin:-6px -6px -6px 0;border-radius:50%;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;font-size:17px}
+  .nedit:hover{background:var(--row-hover);color:var(--ink)}
+  .nmain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .nmain b{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .nmain span{font-size:14px;color:var(--muted)}
+  .ndot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
+  .nbar{height:4px;border-radius:4px;background:var(--hair);overflow:hidden}
+  .nbar i{display:block;height:100%;border-radius:4px;background:var(--c);transition:width 1s linear}
+  .nchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .nchip{display:inline-flex;align-items:center;gap:7px;min-height:38px;max-width:240px;padding:0 13px;border-radius:999px;background:var(--field);border:1px solid var(--hair);font-size:13px;color:var(--ink)}
+  .nchip svg{color:var(--c);flex:none}
+  .nchip em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nchip:hover{background:var(--row-hover)}
+  .nchip.more{color:var(--muted)}
+  .nafter{font-size:13px;color:var(--muted)}
+  .now-invite{position:relative;display:flex;align-items:center;gap:10px;max-width:560px;min-height:44px;padding:10px 16px;border-radius:18px;border:1.5px dashed var(--hair);background:none;color:var(--muted);font-size:14px;text-align:left;cursor:pointer}
+  .now-invite:hover{color:var(--ink);border-color:var(--focus)}
+  .now-invite svg{font-size:18px;flex:none}
+
+  /* Fokus-Knopf */
+  #focusBtn{color:var(--ink);font-weight:500;gap:7px}
+  #focusBtn small{font-size:11px;font-weight:600;color:var(--muted);padding:2px 6px;border-radius:6px;background:var(--row)}
+  #focusBtn.on{background:color-mix(in srgb,var(--focus) 22%,var(--field));border-color:color-mix(in srgb,var(--focus) 55%,transparent)}
+  #focusBtn.on small{color:var(--ink)}
+  body.focus-u .appi .ic{width:96px;height:96px;border-radius:25px;font-size:42px}
+  body.focus-u .appi .lb{font-size:14px;max-width:118px}
+  body.focus-u .apps{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
+
+  /* Stundenplan-Editor */
+  #planScrim{z-index:25}
+  #slotScrim{z-index:30}
+  .form.plan{width:min(820px,100%);gap:12px}
+  .phead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .phead h3{outline:none}
+  .pnote{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+  .pwrap{overflow-x:auto;margin:0 -4px;padding:2px 4px 6px}
+  .pgrid{display:grid;grid-template-columns:62px repeat(5,minmax(96px,1fr));gap:6px;min-width:560px}
+  .pday{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);text-align:center;padding:4px 0}
+  .ptime{display:flex;flex-direction:column;justify-content:center;font-size:12px;color:var(--muted);line-height:1.2;font-variant-numeric:tabular-nums}
+  .ptime b{font-size:14px;color:var(--ink)}
+  .pcell{min-height:58px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--hair));background:color-mix(in srgb,var(--c) 14%,var(--row));padding:6px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;overflow:hidden;color:var(--ink)}
+  .pcell b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pcell span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pcell small{font-size:11.5px;color:var(--muted)}
+  .pcell.empty-cell{--c:transparent;border:1px dashed var(--hair);background:none;color:var(--dim);align-items:center;justify-content:center;font-size:20px}
+  .pcell:hover{filter:brightness(1.1)}
+  .ptimes summary{cursor:pointer;font-size:14px;font-weight:500;padding:8px 0;color:var(--ink)}
+  .prow{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px;color:var(--muted)}
+  .prow span{width:84px}
+  .prow input{font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--hair);border-radius:8px;padding:6px 8px}
+  .prow.pbtns{gap:8px;padding-top:8px}
+  .prow .btn{padding:8px 14px;font-size:13.5px}
+  .prow .btn:disabled{opacity:.4;cursor:default}
+
+  /* Wochenrückblick */
+  .week{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,#ff9f0a 16%,transparent),color-mix(in srgb,#bf5af2 14%,transparent)),var(--card);border:1px solid var(--card-b);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+  .wk-ic{width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#ffb340,#e2561e);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+  .wk-tx{flex:1 1 300px;min-width:0}
+  .wk-tx h2{margin:0;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .wk-tx p{margin:3px 0 0;font-size:14.5px;color:var(--muted);line-height:1.45}
+  .wk-tx p b{color:var(--ink);font-weight:600}
+  .aurora i{transition:background-color 4s ease}
+  @media (max-width:560px){ .nmain b{font-size:21px} .nchip{max-width:100%} #focusBtn small{display:none} }
 </style>
 <script>try{var m=localStorage.getItem("lh-theme");document.documentElement.dataset.theme=(m==="light"||m==="dark")?m:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 </head>
@@ -410,15 +481,18 @@
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
   <header class="head">
-    <div class="blk" id="clockBlk"></div>
+    <div class="hleft"><div class="blk" id="clockBlk"></div><div id="nowBlk"></div></div>
     <div class="tools">
       <span class="sync" id="sync" data-state="loading" role="status" title="Speicherstatus"><i></i><span id="syncText">Verbinde …</span></span>
       <button class="pill" id="openSearch" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>Suchen <kbd>/</kbd></button>
       <button class="pill round" id="fsBtn" type="button" aria-label="Vollbild" title="Vollbild (Taste F)"></button>
+      <button class="pill" id="focusBtn" type="button"></button>
       <button class="pill round" id="themeBtn" type="button" aria-label="Hell oder dunkel"></button>
       <button class="pill" id="editBtn" type="button" aria-pressed="false">Anpassen</button>
     </div>
   </header>
+
+  <section class="week" id="weekBlk" hidden aria-live="polite"></section>
 
   <nav class="recent blk" id="recentBlk" aria-label="Zuletzt geöffnet"></nav>
 
@@ -481,6 +555,7 @@
     <div class="fld"><span class="flabel" id="f-kl">Art</span><div class="seg" id="f-k" role="group" aria-labelledby="f-kl"></div></div>
     <div class="fld"><label for="f-m">Zusatz (optional)</label><input type="text" id="f-m" autocomplete="off" placeholder="z. B. Klasse 7 · Methode"></div>
     <label class="check"><input type="checkbox" id="f-dock"> Oben bei den Apps anzeigen</label>
+    <label class="check"><input type="checkbox" id="f-priv"> Im Unterricht ausblenden (z. B. Lösungen, Förderpläne)</label>
     <div class="ferr" id="f-err" role="alert"></div>
     <div class="factions">
       <button type="button" class="btn danger" id="f-del">Löschen</button>
@@ -488,6 +563,32 @@
       <span class="spacer"></span>
       <button type="button" class="btn" id="f-cancel">Abbrechen</button>
       <button type="submit" class="btn primary">Speichern</button>
+    </div>
+  </form>
+</div>
+
+<div class="scrim center" id="planScrim" hidden>
+  <div class="form plan" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <div class="phead"><h3 id="planTitle" tabindex="-1">Stundenplan</h3><button type="button" class="btn primary" id="pDone">Fertig</button></div>
+    <p class="pnote">Tippe auf eine Stunde und trage Klasse, Fach und Raum ein. Oben unter der Uhr steht dann deine nächste Stunde, und im Unterricht wechselt die Seite von selbst in den Fokus „Unterricht“.</p>
+    <div class="pwrap" id="pTable"></div>
+    <details class="ptimes"><summary>Stundenzeiten anpassen</summary><div id="pTimes"></div></details>
+  </div>
+</div>
+<div class="scrim center" id="slotScrim" hidden>
+  <form class="form" id="slotForm" novalidate role="dialog" aria-modal="true" aria-labelledby="slotTitle">
+    <h3 id="slotTitle">Stunde</h3>
+    <div class="two">
+      <div class="fld"><label for="s-k">Klasse</label><input type="text" id="s-k" maxlength="20" autocomplete="off" placeholder="z. B. 7b"></div>
+      <div class="fld"><label for="s-r">Raum (optional)</label><input type="text" id="s-r" maxlength="20" autocomplete="off" placeholder="z. B. 112"></div>
+    </div>
+    <div class="fld"><label for="s-s">Fach</label><select id="s-s"></select></div>
+    <div class="fld"><label for="s-n">Eigene Bezeichnung (optional)</label><input type="text" id="s-n" maxlength="40" autocomplete="off" placeholder="z. B. Sozialstunde"></div>
+    <div class="factions">
+      <button type="button" class="btn danger" id="s-del">Leeren</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="s-cancel">Abbrechen</button>
+      <button type="submit" class="btn primary">Übernehmen</button>
     </div>
   </form>
 </div>
@@ -558,6 +659,7 @@ const P = {
   star:'<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>'
 };
@@ -610,6 +712,7 @@ function cleanItem(o, custom){
   const r = {t:str(o.t,200).trim(), m:str(o.m,200).trim(), g:str(o.g,80).trim()||"Material",
     k:KIND[o.k]?o.k:"doc", s:subj(o.s)?o.s:"werkzeuge", u:normUrl(o.u)||"", dock:!!o.dock};
   if(APP_ICONS.includes(o.app)) r.app = o.app;
+  if(typeof o.priv === "boolean") r.priv = o.priv;
   if(!r.t) return null;
   if(custom){
     if(typeof o.id!=="string" || !/^c-[a-z0-9]+$/i.test(o.id)) return null;
@@ -658,6 +761,228 @@ function cleanTodos(v){
 let todos = cleanTodos(loadObj("lh-todos")) || [];
 const items = ids => ids.map(id=>byId[id]).filter(Boolean);
 
+/* ===== Stundenplan ===== */
+const DAYNAME = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"];
+const DAYSHORT = ["Mo","Di","Mi","Do","Fr"];
+const DEF_TIMES = [["08:00","08:45"],["08:45","09:30"],["09:50","10:35"],["10:35","11:20"],["11:40","12:25"],["12:25","13:10"],["13:30","14:15"],["14:15","15:00"]];
+const PLAN_SUBJ = [...SUBJECTS.filter(s=>s.id!=="werkzeuge").map(s=>({id:s.id, name:s.name})), {id:"werkzeuge", name:"Klassenleitung"}, {id:"x", name:"Sonstiges"}];
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+function cleanPlan(v){
+  if(!v || typeof v !== "object") return null;
+  let T = (Array.isArray(v.times) ? v.times : []).slice(0,10).map((t,i)=>Array.isArray(t) && TIME_RE.test(t[0]) && TIME_RE.test(t[1]) ? [t[0],t[1]] : (DEF_TIMES[i] || ["15:00","15:45"]));
+  if(T.length < 4) T = DEF_TIMES.map(t=>[...t]);
+  const slots = {};
+  if(v.slots && typeof v.slots === "object") for(const [key,o] of Object.entries(v.slots)){
+    const m = /^([1-5])-(\d{1,2})$/.exec(key);
+    if(!m || +m[2] < 1 || +m[2] > T.length || !o || typeof o !== "object") continue;
+    const str = (x,n) => typeof x === "string" ? x.trim().slice(0,n) : "";
+    const s = PLAN_SUBJ.some(p=>p.id===o.s) ? o.s : "x";
+    const k = str(o.k,20), r = str(o.r,20), n = str(o.n,40);
+    if(!k && !n && s === "x") continue;
+    slots[key] = {k, s, r, n};
+  }
+  return {times:T, slots};
+}
+let plan = cleanPlan(loadObj("lh-plan")) || {times:DEF_TIMES.map(t=>[...t]), slots:{}};
+const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60 + m; };
+const slotName = sl => sl.n || (PLAN_SUBJ.find(p=>p.id===sl.s) || {name:"Sonstiges"}).name;
+const slotColor = sl => subj(sl.s) ? `var(--c-${sl.s})` : "var(--dim)";
+// Laufende Stunde (ab 5 Minuten vorher), nur Stunden mit Eintrag
+function lessonAt(d){
+  const wd = d.getDay(); if(wd < 1 || wd > 5) return null;
+  const m = d.getHours()*60 + d.getMinutes();
+  for(let i=0; i<plan.times.length; i++){
+    const sl = plan.slots[`${wd}-${i+1}`]; if(!sl) continue;
+    const a = toMin(plan.times[i][0]), b = toMin(plan.times[i][1]);
+    if(m >= a-5 && m < b) return {off:0, wd, p:i+1, sl, a, b};
+  }
+  return null;
+}
+// Nächste Stunde mit Eintrag, bis zu einer Woche voraus
+function nextLesson(d, after){
+  const m0 = after != null ? after : d.getHours()*60 + d.getMinutes();
+  for(let off=0; off<8; off++){
+    const day = new Date(d); day.setDate(d.getDate()+off);
+    const wd = day.getDay(); if(wd < 1 || wd > 5) continue;
+    for(let i=0; i<plan.times.length; i++){
+      const sl = plan.slots[`${wd}-${i+1}`]; if(!sl) continue;
+      const a = toMin(plan.times[i][0]);
+      if(off === 0 && a - 5 <= m0) continue;
+      return {off, wd, p:i+1, sl, a, b:toMin(plan.times[i][1])};
+    }
+  }
+  return null;
+}
+
+/* ===== Fokus: Unterricht oder Planung (pro Gerät) ===== */
+let focusMode = (()=>{ try{ const f = localStorage.getItem("lh-focus"); return f === "u" || f === "p" ? f : "auto"; }catch(e){ return "auto"; } })();
+const focusU = () => focusMode === "u" || (focusMode === "auto" && !!lessonAt(new Date()));
+const PRIV_RE = /förder|lösung|klassenarbeit|-arbeit\b|arbeit:|klausur|noten|bewertung|elterng/i;
+const isPriv = it => typeof it.priv === "boolean" ? it.priv : PRIV_RE.test(it.t + " " + it.g);
+const vis = list => focusU() ? list.filter(i=>!isPriv(i)) : list;
+let lastFocusU = null;
+function renderFocus(){
+  const u = focusU(), btn = $("focusBtn");
+  document.body.classList.toggle("focus-u", u);
+  btn.classList.toggle("on", u);
+  btn.innerHTML = (u ? ico("tafel") : ico("edit")) + `<span>${u ? "Unterricht" : "Planung"}</span>` + (focusMode === "auto" ? `<small>Auto</small>` : "");
+  const next = {auto:"Unterricht (fest)", u:"Planung (fest)", p:"Automatisch nach Stundenplan"}[focusMode];
+  const lbl = `Fokus: ${u ? "Unterricht" : "Planung"}${focusMode === "auto" ? ", automatisch nach Stundenplan" : ", fest eingestellt"}. Wechseln zu ${next}`;
+  btn.setAttribute("aria-label", lbl); btn.title = lbl;
+  lastFocusU = u;
+}
+$("focusBtn").addEventListener("click", ()=>{
+  focusMode = {auto:"u", u:"p", p:"auto"}[focusMode];
+  try{ if(focusMode === "auto") localStorage.removeItem("lh-focus"); else localStorage.setItem("lh-focus", focusMode); }catch(e){}
+  renderFocus(); refreshAll();
+});
+
+/* ===== „Gleich“: laufende und nächste Stunde ===== */
+function lessonItems(sl){
+  if(!subj(sl.s)) return [];
+  const pool = vis(ITEMS.filter(i=>i.s === sl.s && i.u));
+  const rank = i => (favs.includes(i.id) ? 0 : 100) + (recent.includes(i.id) ? recent.indexOf(i.id) : 50);
+  return pool.slice().sort((a,b)=>rank(a)-rank(b)).slice(0,3);
+}
+function renderNow(){
+  const el = $("nowBlk");
+  if(hiddenW.includes("now")){ el.innerHTML = ""; return; }
+  const rm = `<button class="rm" type="button" data-rm="now" aria-label="Gleich ausblenden">−</button>`;
+  if(!Object.keys(plan.slots).length){
+    el.innerHTML = `<div class="blk now-wrap">${rm}<button class="now-invite" type="button" data-plan>${ico("cal")}<span>Stundenplan eintragen, dann zeigt dir die Seite hier deine nächste Stunde</span></button></div>`;
+    return;
+  }
+  const d = new Date(), m = d.getHours()*60 + d.getMinutes(), cur = lessonAt(d);
+  const x = cur || nextLesson(d);
+  if(!x){ el.innerHTML = ""; return; }
+  const p2 = n => String(n).padStart(2,"0");
+  const hm = v => `${p2(Math.floor(v/60))}:${p2(v%60)}`;
+  let eyebrow;
+  if(cur && m >= cur.a) eyebrow = `Jetzt · ${cur.p}. Stunde · noch ${cur.b - m} Min`;
+  else if(cur) eyebrow = `Gleich · ${cur.p}. Stunde · ${hm(cur.a)}`;
+  else eyebrow = `${x.off === 0 ? "Heute" : x.off === 1 ? "Morgen" : DAYNAME[x.wd-1]} · ${x.p}. Stunde · ${hm(x.a)}`;
+  const its = lessonItems(x.sl);
+  const chips = its.map(it=>`<a href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${it.id}" class="nchip">${icoOf(it)}<em>${esc(it.t)}</em></a>`).join("")
+    + (subj(x.sl.s) ? `<a href="#${x.sl.s}" class="nchip more">Ordner ${esc(subj(x.sl.s).name)}</a>` : "");
+  const after = cur ? nextLesson(d, cur.b - 6) : null;
+  const afterTxt = after && after.off === 0 ? `<div class="nafter">Danach · ${after.p}. Stunde · ${esc([after.sl.k, slotName(after.sl)].filter(Boolean).join(" · "))}${after.sl.r ? " · Raum " + esc(after.sl.r) : ""}</div>` : "";
+  const prog = cur && m >= cur.a ? `<div class="nbar" aria-hidden="true"><i style="width:${Math.min(100, (m - cur.a) / (cur.b - cur.a) * 100).toFixed(1)}%"></i></div>` : "";
+  el.innerHTML = `<section class="now blk${cur ? " live" : ""}" style="--c:${slotColor(x.sl)}" aria-label="Stundenplan">${rm}
+    <div class="ntop"><span class="neye">${esc(eyebrow)}</span><button class="nedit" type="button" data-plan aria-label="Stundenplan bearbeiten" title="Stundenplan bearbeiten">${ico("cal")}</button></div>
+    <div class="nmain"><i class="ndot"></i><b>${esc([x.sl.k, slotName(x.sl)].filter(Boolean).join(" · "))}</b>${x.sl.r ? `<span>Raum ${esc(x.sl.r)}</span>` : ""}</div>
+    ${prog}${chips ? `<div class="nchips">${chips}</div>` : ""}${afterTxt}</section>`;
+}
+
+/* ===== Stundenplan-Editor ===== */
+let slotKey = null;
+function savePlan(){ save("lh-plan", plan); renderPlanTable(); renderNow(); if(focusU() !== lastFocusU){ renderFocus(); refreshAll(); } }
+function renderPlanTable(){
+  let h = `<div class="pgrid" style="--rows:${plan.times.length}"><span></span>${DAYSHORT.map(d=>`<span class="pday">${d}</span>`).join("")}`;
+  plan.times.forEach((t,i)=>{
+    h += `<span class="ptime"><b>${i+1}.</b>${t[0]}</span>`;
+    for(let wd=1; wd<=5; wd++){
+      const key = `${wd}-${i+1}`, sl = plan.slots[key];
+      h += sl ? `<button type="button" class="pcell" data-slot="${key}" style="--c:${slotColor(sl)}" aria-label="${DAYNAME[wd-1]}, ${i+1}. Stunde: ${esc([sl.k, slotName(sl), sl.r].filter(Boolean).join(", "))}"><b>${esc(sl.k || "–")}</b><span>${esc(slotName(sl))}</span>${sl.r ? `<small>${esc(sl.r)}</small>` : ""}</button>`
+              : `<button type="button" class="pcell empty-cell" data-slot="${key}" aria-label="${DAYNAME[wd-1]}, ${i+1}. Stunde: frei, eintragen">+</button>`;
+    }
+  });
+  $("pTable").innerHTML = h + `</div>`;
+  $("pTimes").innerHTML = plan.times.map((t,i)=>`<div class="prow"><span>${i+1}. Stunde</span>
+      <input type="time" data-pt="${i}-0" value="${t[0]}" aria-label="${i+1}. Stunde Beginn"> – <input type="time" data-pt="${i}-1" value="${t[1]}" aria-label="${i+1}. Stunde Ende"></div>`).join("")
+    + `<div class="prow pbtns"><button type="button" class="btn" data-ptadd ${plan.times.length >= 10 ? "disabled" : ""}>+ Stunde</button><button type="button" class="btn" data-ptdel ${plan.times.length <= 4 ? "disabled" : ""}>− Stunde</button></div>`;
+}
+function openPlan(){
+  renderPlanTable();
+  $("planScrim").hidden = false; document.body.style.overflow = "hidden";
+  $("planTitle").focus();
+}
+function closePlan(){ $("planScrim").hidden = true; route(); renderNow(); }
+function openSlot(key){
+  slotKey = key;
+  const [wd, p] = key.split("-").map(Number), sl = plan.slots[key];
+  $("slotTitle").textContent = `${DAYNAME[wd-1]}, ${p}. Stunde`;
+  $("s-k").value = sl ? sl.k : ""; $("s-s").value = sl ? sl.s : "wat"; $("s-r").value = sl ? sl.r : ""; $("s-n").value = sl ? sl.n : "";
+  $("s-del").hidden = !sl;
+  $("slotScrim").hidden = false; $("s-k").focus();
+}
+function closeSlot(){ $("slotScrim").hidden = true; const b = slotKey && $("pTable").querySelector(`[data-slot="${slotKey}"]`); if(b) b.focus(); }
+$("s-s").innerHTML = PLAN_SUBJ.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+$("slotForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const sl = {k:$("s-k").value.trim().slice(0,20), s:$("s-s").value, r:$("s-r").value.trim().slice(0,20), n:$("s-n").value.trim().slice(0,40)};
+  if(!sl.k && !sl.n && sl.s === "x") delete plan.slots[slotKey]; else plan.slots[slotKey] = sl;
+  savePlan(); closeSlot();
+});
+$("s-del").addEventListener("click", ()=>{ delete plan.slots[slotKey]; savePlan(); closeSlot(); });
+$("s-cancel").addEventListener("click", closeSlot);
+$("pDone").addEventListener("click", closePlan);
+$("planScrim").addEventListener("click", e=>{
+  if(e.target === $("planScrim")) return closePlan();
+  const c = e.target.closest("[data-slot]"); if(c) return openSlot(c.dataset.slot);
+  if(e.target.closest("[data-ptadd]") && plan.times.length < 10){ const last = plan.times[plan.times.length-1]; const b = toMin(last[1]); const f = v => String(Math.floor(v/60)%24).padStart(2,"0")+":"+String(v%60).padStart(2,"0"); plan.times.push([f(b), f(b+45)]); savePlan(); }
+  if(e.target.closest("[data-ptdel]") && plan.times.length > 4){ const n = plan.times.length; plan.times.pop(); for(let wd=1; wd<=5; wd++) delete plan.slots[`${wd}-${n}`]; savePlan(); }
+});
+$("planScrim").addEventListener("change", e=>{
+  const t = e.target.closest("[data-pt]"); if(!t || !TIME_RE.test(t.value)) return;
+  const [i, j] = t.dataset.pt.split("-").map(Number); plan.times[i][j] = t.value; savePlan();
+});
+$("slotScrim").addEventListener("click", e=>{ if(e.target === $("slotScrim")) closeSlot(); });
+document.addEventListener("keydown", e=>{
+  if(e.key !== "Escape") return;
+  if(!$("slotScrim").hidden){ e.stopImmediatePropagation(); closeSlot(); }
+  else if(!$("planScrim").hidden){ e.stopImmediatePropagation(); closePlan(); }
+}, true);
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-plan]"); if(b && !e.target.closest(".rm")){ e.preventDefault(); openPlan(); } });
+
+/* ===== Licht nach Tageszeit ===== */
+const DAYLIGHT = {
+  dark:  {morning:["#ff7a3d","#ff4f8b","#2b5cff"], day:["#2b5cff","#00b3a4","#3fa7ff"], evening:["#9b4dff","#ff4f8b","#2b5cff"], night:["#1d3bbf","#5b2bbf","#0b6e8a"]},
+  light: {morning:["#ffc999","#ffb3c7","#a8c8ff"], day:["#7fb2ff","#9ff0e0","#cfe3ff"], evening:["#e7a8ff","#ffc2d6","#ffd2a8"], night:["#9fb4ff","#c9b3ff","#a8dcef"]}
+};
+function applyDaylight(){
+  const h = new Date().getHours(), part = h >= 5 && h < 11 ? "morning" : h < 16 ? "day" : h < 21 ? "evening" : "night";
+  const pal = DAYLIGHT[document.documentElement.dataset.theme === "light" ? "light" : "dark"][part];
+  const a = document.querySelector(".aurora"); if(!a) return;
+  ["a","b","c"].forEach((k,i)=>a.style.setProperty("--blob-" + k, pal[i]));
+}
+
+/* ===== Wochenrückblick ===== */
+function weekKey(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); return t.getUTCFullYear() + "-" + isoWeek(d); }
+function cleanStats(v){
+  if(!v || typeof v !== "object" || typeof v.w !== "string") return null;
+  const n = x => Number.isFinite(x) && x >= 0 ? Math.min(Math.round(x), 99999) : 0;
+  const its = {};
+  if(v.items && typeof v.items === "object") Object.entries(v.items).slice(0,300).forEach(([k,c])=>{ if(k.length < 40) its[k] = n(c); });
+  return {w:v.w.slice(0,12), opens:n(v.opens), done:n(v.done), items:its, seen:typeof v.seen === "string" ? v.seen.slice(0,12) : ""};
+}
+let stats = cleanStats(loadObj("lh-stats")) || {w:"", opens:0, done:0, items:{}, seen:""};
+function bumpStat(key, id){
+  const w = weekKey(new Date());
+  if(stats.w !== w) stats = {w, opens:0, done:0, items:{}, seen:stats.seen};
+  stats[key]++; if(id) stats.items[id] = (stats.items[id] || 0) + 1;
+  save("lh-stats", stats);
+}
+function renderWeek(){
+  const el = $("weekBlk"), d = new Date(), wd = d.getDay(), w = weekKey(d);
+  const time = (wd === 5 && d.getHours() >= 12) || wd === 6 || wd === 0;
+  const show = time && stats.w === w && stats.seen !== w && (stats.opens + stats.done) > 0 && !focusU();
+  el.hidden = !show; if(!show){ el.innerHTML = ""; return; }
+  const top = Object.entries(stats.items).sort((a,b)=>b[1]-a[1]).find(([id])=>byId[id]);
+  const parts = [];
+  if(stats.opens) parts.push(`<b>${stats.opens}</b> ${stats.opens === 1 ? "Material" : "Materialien"} geöffnet`);
+  if(stats.done) parts.push(`<b>${stats.done}</b> ${stats.done === 1 ? "Erinnerung" : "Erinnerungen"} erledigt`);
+  el.innerHTML = `<div class="wk-ic">${ico("spark")}</div>
+    <div class="wk-tx"><h2>Deine Woche</h2><p>Diese Woche hast du ${parts.join(" und ")}.${top && top[1] > 1 ? ` Am häufigsten: <b>${esc(byId[top[0]].t)}</b> (${top[1]}×).` : ""}</p></div>
+    <button class="btn primary" type="button" data-weekok>Schönes Wochenende</button>`;
+}
+document.addEventListener("click", e=>{ if(e.target.closest("[data-weekok]")){ stats.seen = weekKey(new Date()); save("lh-stats", stats); renderWeek(); } });
+
+/* Alle 30 Sekunden: Gleich-Karte, Fokus und Licht nachführen */
+setInterval(()=>{
+  renderNow(); applyDaylight();
+  if(focusU() !== lastFocusU){ renderFocus(); refreshAll(); }
+}, 30000);
+
 function rowHTML(it, withSubject){
   const s = subj(it.s), fav = favs.includes(it.id);
   let meta = (withSubject ? s.name : "");
@@ -692,11 +1017,11 @@ function renderHome(){
   const subs = order.filter(w=>subj(w) && !hiddenW.includes(w));
   const empty = subs.filter(id=>!ITEMS.some(i=>i.s===id));
   $("bento").innerHTML = subs.filter(id=>!empty.includes(id) || editing).map(id=>{
-    const s = subj(id), list = ITEMS.filter(i=>i.s===id), n = list.length;
+    const s = subj(id), list = vis(ITEMS.filter(i=>i.s===id)), n = list.length;
     const prev = list.slice(0,2).map(i=>`<span>${icoOf(i)}<em>${esc(i.t)}</em></span>`).join("") + (n>2 ? `<span class="more">+ ${n-2} weitere</span>` : "");
     return `<a class="folder" data-w="${id}" draggable="false" href="#${id}" style="--c:var(--c-${id});--g:var(--g-${id})">${rm(id)}
       <span class="fic">${ico(id)}</span>
-      <span class="ftx"><b>${s.name}</b><small>${n ? n+(n===1?" Eintrag":" Einträge") : "Noch leer"}</small></span>
+      <span class="ftx"><b>${s.name}</b><small>${n ? n+(n===1?" Eintrag":" Einträge") : (ITEMS.some(i=>i.s===id) ? "Im Unterricht ausgeblendet" : "Noch leer")}</small></span>
       <span class="flist">${prev}</span></a>`;
   }).join("");
   const en = editing ? [] : empty.map(id=>subj(id).name);
@@ -705,11 +1030,13 @@ function renderHome(){
   // Zuletzt geöffnet
   let rec = items(recent).slice(0,4), recLabel = "Zuletzt";
   if(!rec.length){ rec = ITEMS.filter(isNew).slice(-4).reverse(); recLabel = "Neu"; }
-  $("recentBlk").hidden = hiddenW.includes("recent") || !rec.length;
+  $("recentBlk").hidden = hiddenW.includes("recent") || !rec.length || focusU();
   $("recentBlk").innerHTML = `${rm("recent")}<span>${recLabel}</span>` + rec.map(it=>
     `<a draggable="false" href="${it.u?esc(it.u):"#"+it.s}" ${it.u?'target="_blank" rel="noopener"':""} data-open="${it.id}">${esc(it.t)}</a>`).join("");
   renderTray();
   renderTodo();
+  renderNow();
+  renderWeek();
   tick();
 }
 
@@ -730,7 +1057,7 @@ function dateLabel(iso){
 let todoDate = "", undoItem = null, undoTimer = 0;
 const sortedTodos = () => [...todos.filter(t=>t.d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0), ...todos.filter(t=>!t.d)];
 function renderTodo(){
-  const on = !hiddenW.includes("todo");
+  const on = !hiddenW.includes("todo") && !focusU();
   $("todoCell").hidden = !on;
   if(!on) return;
   $("tCount").textContent = todos.length; $("tCount").hidden = !todos.length;
@@ -769,7 +1096,7 @@ function completeTodo(id){
   setTimeout(()=>{
     const i = todos.findIndex(t=>t.id===id); if(i<0) return;
     undoItem = {item:todos[i], i};
-    todos.splice(i,1); saveTodos(); renderTodo();
+    todos.splice(i,1); saveTodos(); renderTodo(); bumpStat("done");
     $("tUndoTxt").textContent = "Erledigt: " + (undoItem.item.t.length > 28 ? undoItem.item.t.slice(0,28) + "…" : undoItem.item.t);
     $("tUndo").hidden = false; $("todoBlk").classList.add("undo");
     clearTimeout(undoTimer); undoTimer = setTimeout(()=>{ $("tUndo").hidden = true; $("todoBlk").classList.remove("undo"); undoItem = null; }, 6000);
@@ -827,6 +1154,7 @@ function applyTheme(mode){
   const label = `Darstellung: ${THEME_NAME[mode]}. Wechseln zu ${THEME_NAME[THEME_NEXT[mode]]}`;
   $("themeBtn").setAttribute("aria-label", label);
   $("themeBtn").title = label;
+  applyDaylight();
 }
 let theme = (()=>{ try{ const m = localStorage.getItem("lh-theme"); return m === "light" || m === "dark" ? m : "auto"; }catch(e){ return "auto"; } })();
 applyTheme(theme);
@@ -867,9 +1195,9 @@ $("themeBtn").addEventListener("click", ()=>{
 });
 
 /* Kacheln verschieben und entfernen */
-const WNAME = {greet:"Begrüßung", clock:"Uhr", recent:"Zuletzt-Leiste", todo:"Erinnerungen"};
+const WNAME = {greet:"Begrüßung", clock:"Uhr", now:"Nächste Stunde", recent:"Zuletzt-Leiste", todo:"Erinnerungen"};
 SUBJECTS.forEach(s=>WNAME[s.id]=s.name);
-const DEFAULT_ORDER = ["greet","clock","recent","todo","wat","mathe","englisch","deutsch","sport","werkzeuge"];
+const DEFAULT_ORDER = ["greet","clock","now","recent","todo","wat","mathe","englisch","deutsch","sport","werkzeuge"];
 let order = load("lh-order").filter(w=>DEFAULT_ORDER.includes(w));
 DEFAULT_ORDER.forEach(w=>{ if(!order.includes(w)) order.push(w); });
 let hiddenW = load("lh-hidden").filter(w=>DEFAULT_ORDER.includes(w));
@@ -878,6 +1206,7 @@ function renderTray(){
   const t = $("tray"); t.hidden = !editing; if(!editing) return;
   t.innerHTML = `<span class="hint">Ordner ziehen zum Verschieben, mit − ausblenden.${hiddenW.length?" Entfernte Kacheln holst du hier zurück.":""}</span>
     ${hiddenW.map(w=>`<button type="button" data-add="${w}">+ ${WNAME[w]}</button>`).join("")}
+    <button type="button" data-plan>Stundenplan bearbeiten</button>
     <button type="button" data-reset>Zurücksetzen</button>
     <button type="button" data-export>Sicherung exportieren</button>
     <button type="button" data-logout>Abmelden${who ? " (" + esc(who) + ")" : ""}</button>
@@ -888,6 +1217,7 @@ function exportData(){
   const cid = id => (byId[id] && byId[id].custom) ? id : "c-" + id.replace(/[^a-z0-9]/gi, "");
   const custom = ITEMS.map(i=>{
     const o = {id:cid(i.id), t:i.t, m:i.m, g:i.g, k:i.k, s:i.s, u:i.u, dock:!!i.dock, added:i.added||""};
+    if(typeof i.priv === "boolean") o.priv = i.priv;
     if(i.app) o.app = i.app;
     return o;
   });
@@ -943,8 +1273,8 @@ setInterval(tick, 1000);
 
 /* Apps und Favoriten als Symbole */
 function renderDock(){
-  const apps = ITEMS.filter(i=>i.dock);
-  const favItems = items(favs).filter(i=>!i.dock);
+  const apps = vis(ITEMS.filter(i=>i.dock));
+  const favItems = vis(items(favs).filter(i=>!i.dock));
   const tile = it => {
     const cls = it.app ? "app-" + it.app : "fav";
     const style = it.app ? "" : ` style="--c:var(--c-${it.s});--ag:var(--g-${it.s})"`;
@@ -973,7 +1303,7 @@ function tileHTML(it){
     : `<div class="itile ${it.k}${it.u?"":" off"}" ${style} title="${tip}">${inner}${acts}</div>`;
 }
 function renderSheet(id){
-  const s = subj(id), all = ITEMS.filter(i=>i.s===id);
+  const s = subj(id), every = ITEMS.filter(i=>i.s===id), all = vis(every);
   const kinds = [...new Set(all.map(i=>i.k))];
   if(filter!=="alle" && !kinds.includes(filter)) filter = "alle";
   const list = filter==="alle" ? all : all.filter(i=>i.k===filter);
@@ -984,7 +1314,7 @@ function renderSheet(id){
       <button class="fbtn x" type="button" data-close aria-label="Ordner schließen">${ico("x")}</button></div>`;
   if(kinds.length>1) h += `<div class="seg" role="group" aria-label="Filter">${["alle",...kinds].map(k=>
       `<button type="button" data-filter="${k}" aria-pressed="${filter===k}">${k==="alle"?"Alle":KIND[k]}</button>`).join("")}</div>`;
-  if(!all.length) h += `<div class="empty">Hier ist noch nichts. Mit dem Plus legst du das erste Material für ${s.name} an.</div>`;
+  if(!all.length && !every.length) h += `<div class="empty">Hier ist noch nichts. Mit dem Plus legst du das erste Material für ${s.name} an.</div>`;
   const addTile = `<button class="itile add" type="button" data-new="${id}"><span class="ic">${ico("plus")}</span><span class="lb">Eintrag</span></button>`;
   groups.forEach((g,gi)=>{
     h += `<div class="glabel">${esc(g)}</div><div class="igrid">${list.filter(i=>i.g===g).map(tileHTML).join("")}${gi===groups.length-1?addTile:""}</div>`;
@@ -992,6 +1322,7 @@ function renderSheet(id){
   if(!groups.length) h += `<div class="igrid" style="margin-top:20px">${addTile}</div>`;
   const gone = entries.removed.filter(rid=>baseSubject(rid)===id).length;
   if(gone) h += `<div class="restore"><button type="button" data-restore="${id}">${gone===1?"1 gelöschten Eintrag":gone+" gelöschte Einträge"} wiederherstellen</button></div>`;
+  if(every.length > all.length) h += `<p class="fnote">${every.length - all.length === 1 ? "1 Eintrag ist" : (every.length - all.length) + " Einträge sind"} im Fokus „Unterricht“ ausgeblendet.</p>`;
   $("sheet").innerHTML = h;
   $("sheet").classList.toggle("edit", folderEdit);
   $("sheet").setAttribute("aria-label", s.name);
@@ -1025,7 +1356,7 @@ function route(){
 }
 function closeSheet(){ filter = "alle"; folderEdit = false; location.hash = ""; }
 function refreshAll(){
-  rebuild(); renderHome(); renderDock();
+  rebuild(); renderFocus(); renderHome(); renderDock();
   if(!$("sheetScrim").hidden) renderSheet(location.hash.slice(1));
   if(!$("spotScrim").hidden) renderRes();
 }
@@ -1037,8 +1368,8 @@ function closeSpot(){ $("spotScrim").hidden = true; route(); }
 function renderRes(){
   const q = $("q").value.trim().toLowerCase();
   let hits;
-  if(q) hits = ITEMS.filter(i=>(i.t+" "+i.m+" "+subj(i.s).name+" "+i.g).toLowerCase().includes(q));
-  else hits = [...new Set([...items(recent), ...ITEMS.filter(i=>i.dock), ...ITEMS.filter(isNew)])].slice(0,6);
+  if(q) hits = vis(ITEMS).filter(i=>(i.t+" "+i.m+" "+subj(i.s).name+" "+i.g).toLowerCase().includes(q));
+  else hits = vis([...new Set([...items(recent), ...ITEMS.filter(i=>i.dock), ...ITEMS.filter(isNew)])]).slice(0,6);
   sel = Math.min(sel, Math.max(0, hits.length-1));
   $("res").innerHTML = hits.length ? hits.slice(0,12).map(i=>rowHTML(i,true)).join("") : `<div class="none">Nichts gefunden für „${esc($("q").value)}“</div>`;
   mark();
@@ -1066,6 +1397,9 @@ function armDelete(on){
   delArmed = on; $("f-del").classList.toggle("armed", on);
   $("f-del").textContent = on ? "Wirklich löschen?" : "Löschen";
 }
+let privTouched = false;
+$("f-priv").addEventListener("change", ()=>{ privTouched = true; });
+["f-t","f-g"].forEach(f=>$(f).addEventListener("input", ()=>{ if(!privTouched && !formId) $("f-priv").checked = PRIV_RE.test($("f-t").value + " " + $("f-g").value); }));
 function openForm(id, subjectId){
   const it = id ? byId[id] : null;
   formId = it ? it.id : null;
@@ -1076,6 +1410,7 @@ function openForm(id, subjectId){
   $("f-g").value = it ? it.g : "Material";
   $("f-m").value = it ? it.m : "";
   $("f-dock").checked = it ? !!it.dock : false;
+  $("f-priv").checked = it ? isPriv(it) : false; privTouched = false;
   setKind(it ? it.k : "play");
   fillGroups(); armDelete(false);
   $("f-del").hidden = !it;
@@ -1098,14 +1433,15 @@ $("entryForm").addEventListener("submit", e=>{
   if(!t) return err("Bitte einen Titel eingeben.");
   const dup = u && ITEMS.find(i=>i.u===u && i.id!==formId);
   if(dup) return err(`Dieser Link steht schon unter ${subj(dup.s).name}: „${dup.t}“.`);
-  const data = cleanItem({t, u, s:$("f-s").value, g:$("f-g").value, k:formKind, m:$("f-m").value, dock:$("f-dock").checked}, false);
+  const pv = $("f-priv").checked, pAuto = PRIV_RE.test(t + " " + $("f-g").value);
+  const data = cleanItem({t, u, s:$("f-s").value, g:$("f-g").value, k:formKind, m:$("f-m").value, dock:$("f-dock").checked, priv: pv !== pAuto ? pv : undefined}, false);
   if(!formId){
     entries.custom.push({...data, id:"c-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), added:new Date().toISOString()});
   } else if(BASE_IDS.includes(formId)){
     entries.edits[formId] = data;
   } else {
     const i = entries.custom.findIndex(c=>c.id===formId);
-    if(i>=0) entries.custom[i] = {...entries.custom[i], ...data};
+    if(i>=0){ entries.custom[i] = {...entries.custom[i], ...data}; if(!("priv" in data)) delete entries.custom[i].priv; }
   }
   const target = data.s;
   closeForm(); saveEntries();
@@ -1126,7 +1462,7 @@ $("f-orig").addEventListener("click", ()=>{
 
 /* Ereignisse */
 document.addEventListener("click", e=>{
-  if(e.target.closest("#formScrim")) return;
+  if(e.target.closest("#formScrim, #planScrim, #slotScrim")) return;
   if(e.target.closest("#editBtn")){ setEditing(!editing); return; }
   if(editing){
     const add = e.target.closest("[data-add]");
@@ -1165,6 +1501,7 @@ document.addEventListener("click", e=>{
   if(o){
     const id = o.dataset.open;
     recent = [id, ...recent.filter(x=>x!==id)].slice(0,6); save("lh-recent", recent);
+    bumpStat("opens", id);
     if(!$("spotScrim").hidden) closeSpot();
     setTimeout(renderHome, 300);
   }
@@ -1178,7 +1515,7 @@ document.addEventListener("keydown", e=>{
     else if(editing) setEditing(false);
     return;
   }
-  if(!$("formScrim").hidden) return;
+  if(!$("formScrim").hidden || !$("planScrim").hidden) return;
   if((e.key==="/" && !typing) || ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k")){ e.preventDefault(); openSpot(); }
 });
 document.addEventListener("pointermove", e=>{
@@ -1197,12 +1534,13 @@ let uid = null, who = "", dirty = false, writing = false, writeTimer = 0, lastRe
 const SYNC_TEXT = {on:"Synchronisiert", loading:"Verbinde …", local:"Nicht angemeldet",
   stale:"Speicher nicht erreichbar, Stand evtl. veraltet", error:"Änderung noch nicht gespeichert", setup:"Einrichtung fehlt"};
 function setSync(s){ $("sync").dataset.state = s; $("syncText").textContent = SYNC_TEXT[s]; $("sync").title = SYNC_TEXT[s]; }
-const prefs = () => ({v:1, favs, recent, order, hidden:hiddenW, entries, todos});
-const LOCAL_KEYS = ["lh-favs","lh-recent","lh-order","lh-hidden","lh-entries","lh-todos","lh-uid"];
-function storeAll(){ store("lh-favs", favs); store("lh-recent", recent); store("lh-order", order); store("lh-hidden", hiddenW); store("lh-entries", entries); store("lh-todos", todos); }
+const prefs = () => ({v:1, favs, recent, order, hidden:hiddenW, entries, todos, plan, stats});
+const LOCAL_KEYS = ["lh-favs","lh-recent","lh-order","lh-hidden","lh-entries","lh-todos","lh-plan","lh-stats","lh-uid"];
+function storeAll(){ store("lh-favs", favs); store("lh-recent", recent); store("lh-order", order); store("lh-hidden", hiddenW); store("lh-entries", entries); store("lh-todos", todos); store("lh-plan", plan); store("lh-stats", stats); }
 function clearLocal(){
   try{ LOCAL_KEYS.forEach(k=>localStorage.removeItem(k)); }catch(e){}
   entries = {custom:[], edits:{}, removed:[]}; favs = []; recent = []; order = [...DEFAULT_ORDER]; hiddenW = []; todos = [];
+  plan = {times:DEF_TIMES.map(t=>[...t]), slots:{}}; stats = {w:"", opens:0, done:0, items:{}, seen:""};
   rebuild();
 }
 // Übernimmt einen Stand aus Supabase oder aus einem Export
@@ -1215,6 +1553,8 @@ function applyData(d, force){
   const migrated = en ? migrateApps() : false;
   favs = normIds(strList(d.favs) || favs); recent = normIds(strList(d.recent) || recent);
   const td = cleanTodos(d.todos); if(td) todos = td;
+  const pl = cleanPlan(d.plan); if(pl) plan = pl;
+  const st = cleanStats(d.stats); if(st) stats = st;
   hiddenW = strList(d.hidden, DEFAULT_ORDER) || hiddenW;
   const o = strList(d.order, DEFAULT_ORDER);
   if(o){ order = [...new Set(o)]; DEFAULT_ORDER.forEach(w=>{ if(!order.includes(w)) order.push(w); }); }
@@ -1322,7 +1662,7 @@ setInterval(()=>{ if(!document.hidden) pull(); }, 60000);
 
 /* Start */
 (async function boot(){
-  renderHome(); renderDock(); route();
+  renderFocus(); renderHome(); renderDock(); route();
   if(!sb){ setSync("setup"); show("setupGate", true); return; }
   let session = null;
   try{ ({data:{session}} = await sb.auth.getSession()); }catch(e){}
