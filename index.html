@@ -432,6 +432,14 @@
 
   /* Fokus-Knopf */
   #focusBtn{color:var(--ink);font-weight:500;gap:7px}
+  /* Vollbild-Schalter im Stil von iPadOS */
+  #fsBtn{color:var(--ink);font-weight:500;gap:8px;padding-right:9px}
+  #fsBtn .sw{position:relative;width:32px;height:19px;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);flex:none;transition:background .25s ease}
+  #fsBtn .sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.06);transition:transform .28s cubic-bezier(.3,.7,.4,1.25)}
+  #fsBtn[aria-checked="true"]{background:color-mix(in srgb,#34c759 16%,var(--field));border-color:color-mix(in srgb,#34c759 50%,transparent)}
+  #fsBtn[aria-checked="true"] .sw{background:#34c759}
+  #fsBtn[aria-checked="true"] .sw::after{transform:translateX(13px)}
+  @media (prefers-reduced-motion: reduce){#fsBtn .sw,#fsBtn .sw::after{transition:none}}
   #focusBtn small{font-size:11px;font-weight:600;color:var(--muted);padding:2px 6px;border-radius:6px;background:var(--row)}
   #focusBtn.on{background:color-mix(in srgb,var(--focus) 22%,var(--field));border-color:color-mix(in srgb,var(--focus) 55%,transparent)}
   #focusBtn.on small{color:var(--ink)}
@@ -474,7 +482,7 @@
   .wk-tx p b{color:var(--ink);font-weight:600}
   .aurora i{transition:background-color 4s ease}
   .hidnote{display:flex;align-items:center;gap:8px;margin:22px 0 0;font-size:14px;color:var(--muted)}
-  @media (max-width:560px){ .nmain b{font-size:21px} .nchip{max-width:100%} #focusBtn small{display:none} }
+  @media (max-width:560px){ .nmain b{font-size:21px} .nchip{max-width:100%} #focusBtn small{display:none} #fsBtn .fslbl{display:none} }
 </style>
 <script>try{var m=localStorage.getItem("lh-theme");document.documentElement.dataset.theme=(m==="light"||m==="dark")?m:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 </head>
@@ -486,7 +494,7 @@
     <div class="tools">
       <span class="sync" id="sync" data-state="loading" role="status" title="Speicherstatus"><i></i><span id="syncText">Verbinde …</span></span>
       <button class="pill" id="openSearch" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>Suchen <kbd>/</kbd></button>
-      <button class="pill round" id="fsBtn" type="button" aria-label="Vollbild" title="Vollbild (Taste F)"></button>
+      <button class="pill" id="fsBtn" type="button" role="switch" aria-checked="false" title="Vollbild ein (Taste F)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="fslbl">Vollbild</span><span class="sw" aria-hidden="true"></span></button>
       <button class="pill" id="focusBtn" type="button"></button>
       <button class="pill round" id="themeBtn" type="button" aria-label="Hell oder dunkel"></button>
       <button class="pill" id="editBtn" type="button" aria-pressed="false">Anpassen</button>
@@ -1163,13 +1171,9 @@ sysLight.addEventListener("change", ()=>{ if(theme === "auto") applyTheme(theme)
 /* Vollbild, wenn der Browser es kann */
 const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
 function fsIcon(){
-  const on = !!fsEl();
-  $("fsBtn").innerHTML = on
-    ? `<svg class="i" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>`
-    : `<svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
-  $("fsBtn").setAttribute("aria-label", on ? "Vollbild beenden" : "Vollbild");
-  $("fsBtn").title = on ? "Vollbild beenden (Taste F oder Esc)" : "Vollbild (Taste F)";
-  $("fsBtn").setAttribute("aria-pressed", on);
+  const on = !!fsEl(), b = $("fsBtn");
+  b.setAttribute("aria-checked", on);
+  b.title = on ? "Vollbild aus (Taste F oder Esc)" : "Vollbild ein (Taste F)";
 }
 function toggleFullscreen(){
   const d = document, el = d.documentElement;
