@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orgapage</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" id="lnkManifest" href="manifest.webmanifest">
+<link rel="icon" id="lnkIcon" href="icons/glas-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" id="lnkApple" href="icons/glas-180.png">
+<script>try{if(localStorage.getItem("lh-icon")==="leder"){document.getElementById("lnkManifest").href="manifest-leder.webmanifest";document.getElementById("lnkIcon").href="icons/leder-32.png";document.getElementById("lnkApple").href="icons/leder-180.png"}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orgapage">
@@ -226,6 +227,10 @@
   .tray .hint{flex:1 1 240px}
   .tray button{border:1px solid var(--hair);background:var(--row);color:var(--ink);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer}
   .tray button:hover{background:var(--row-hover)}
+  .tray .icopick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding-top:4px}
+  .tray .icopick button{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px}
+  .tray .icopick img{width:30px;height:30px;border-radius:8px}
+  .tray .icopick button[aria-pressed="true"]{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 18%,var(--row))}
   .brand{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
   .brand b{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 210deg,#ff9f0a,#ff2d55,#bf5af2,#0a84ff,#34d399,#ff9f0a)}
   .label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -1245,6 +1250,22 @@ let order = load("lh-order").filter(w=>DEFAULT_ORDER.includes(w));
 DEFAULT_ORDER.forEach(w=>{ if(!order.includes(w)) order.push(w); });
 let hiddenW = load("lh-hidden").filter(w=>DEFAULT_ORDER.includes(w));
 let editing = false, drag = null, swapAt = 0;
+/* App-Symbol pro Gerät: Glas (Petrol) oder Leder (Anthrazit) */
+const APP_ICON_CHOICES = [["glas","Glas"],["leder","Leder"]];
+let appIcon = (()=>{ try{ return localStorage.getItem("lh-icon") === "leder" ? "leder" : "glas"; }catch(e){ return "glas"; } })();
+let appIconNote = "";
+function setAppIcon(k){
+  appIcon = k;
+  try{ if(k === "glas") localStorage.removeItem("lh-icon"); else localStorage.setItem("lh-icon", k); }catch(e){}
+  $("lnkManifest").href = k === "leder" ? "manifest-leder.webmanifest" : "manifest.webmanifest";
+  $("lnkIcon").href = `icons/${k}-32.png`;
+  $("lnkApple").href = `icons/${k}-180.png`;
+  appIconNote = matchMedia("(display-mode: standalone)").matches || navigator.standalone
+    ? "Gewählt. Auf dem Homescreen erscheint es, wenn du die App entfernst und neu hinzufügst."
+    : "Gewählt. Es gilt, wenn du die Seite zum Home-Bildschirm oder Dock hinzufügst.";
+  renderTray();
+}
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-appicon]"); if(b) setAppIcon(b.dataset.appicon); });
 function renderTray(){
   const t = $("tray"); t.hidden = !editing; if(!editing) return;
   t.innerHTML = `<span class="hint">Ordner ziehen zum Verschieben, mit − ausblenden.${hiddenW.length?" Entfernte Kacheln holst du hier zurück.":""}</span>
@@ -1253,6 +1274,9 @@ function renderTray(){
     <button type="button" data-reset>Zurücksetzen</button>
     <button type="button" data-export>Sicherung exportieren</button>
     <button type="button" data-logout>Abmelden${who ? " (" + esc(who) + ")" : ""}</button>
+    <div class="icopick" role="group" aria-label="App-Symbol"><span>App-Symbol</span>
+      ${APP_ICON_CHOICES.map(([k,n])=>`<button type="button" data-appicon="${k}" aria-pressed="${appIcon===k}"><img src="icons/${k}-180.png" alt="">${n}</button>`).join("")}
+      <span id="icoNote">${appIconNote}</span></div>
     <div class="exp" id="exp" hidden><p id="expMsg"></p><textarea id="expTxt" readonly spellcheck="false"></textarea></div>`;
 }
 /* Export aller Einträge und Einstellungen, z. B. für die Fassung bei GitHub */

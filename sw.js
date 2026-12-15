@@ -2,8 +2,8 @@
    Seiten und eigene Dateien: erst Netz (höchstens 4 Sekunden), sonst der gespeicherte Stand.
    Supabase-Bibliothek von jsDelivr: aus dem Speicher, weil die Adresse eine feste Version hat.
    Anfragen an Supabase selbst gehen nie durch den Speicher. */
-const CACHE = "orgapage-v1";
-const CORE = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/apple-touch-icon.png"];
+const CACHE = "orgapage-v2";
+const CORE = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./manifest-leder.webmanifest", "./icons/glas-180.png", "./icons/glas-192.png", "./icons/leder-180.png", "./icons/leder-192.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));

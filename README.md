@@ -55,4 +55,6 @@ Die Seite ist eine Web-App (manifest.webmanifest, sw.js, Ordner icons). Sie öff
 - MacBook: in Safari Ablage → „Zum Dock hinzufügen“, in Chrome das Symbol „Installieren“ in der Adressleiste
 - In der App einmal neu anmelden, danach wird wie gewohnt synchronisiert
 
+App-Symbol wählbar unter Anpassen → App-Symbol (Glas Petrol oder Leder Anthrazit, pro Gerät). Es gilt beim Hinzufügen zum Home-Bildschirm oder Dock; eine schon installierte App vorher entfernen.
+
 Bei einer Änderung an sw.js die Versionsnummer in `CACHE` erhöhen.
