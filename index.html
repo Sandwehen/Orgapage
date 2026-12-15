@@ -2,8 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lehrer Homepage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orgapage</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Orgapage">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" id="themeColor" content="#08080b">
 <style>
   /* Layout: Homescreen. Uhr und Begrüßung oben, Apps als Symbole, Fächer als Ordner, die sich als Fenster öffnen. Dunkel als Grundeinstellung, hell per Schalter. */
   :root{
@@ -50,6 +58,12 @@
   svg.i.fill{fill:currentColor;stroke:none}
 
   .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:36px}
+  /* Als App (ohne Browserleiste): Platz für Statusleiste und Displayränder */
+  .wrap{padding-top:max(40px, calc(env(safe-area-inset-top) + 20px));padding-left:max(24px, env(safe-area-inset-left));padding-right:max(24px, env(safe-area-inset-right));padding-bottom:max(64px, calc(env(safe-area-inset-bottom) + 24px))}
+  .scrim.center{padding-top:max(14px, env(safe-area-inset-top))}
+  @media (display-mode: standalone){
+    :root[data-theme="light"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:60;pointer-events:none;background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.12))}
+  }
 
   /* Hintergrund: langsam treibende Farbflächen hinter Glas */
   .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -1178,6 +1192,7 @@ const sysLight = matchMedia("(prefers-color-scheme: light)");
 function applyTheme(mode){
   const t = mode === "auto" ? (sysLight.matches ? "light" : "dark") : mode;
   document.documentElement.dataset.theme = t;
+  $("themeColor").setAttribute("content", t === "light" ? "#f2f2f7" : "#08080b");
   $("themeBtn").innerHTML = THEME_ICON[mode];
   const label = `Darstellung: ${THEME_NAME[mode]}. Wechseln zu ${THEME_NAME[THEME_NEXT[mode]]}`;
   $("themeBtn").setAttribute("aria-label", label);
@@ -1704,6 +1719,8 @@ setInterval(()=>{ if(!document.hidden) pull(); }, 60000);
   else { setSync("local"); show("loginGate", true); setTimeout(()=>$("l-mail").focus(), 50); }
   sb.auth.onAuthStateChange((ev, s)=>{ if(ev === "SIGNED_OUT" && uid){ uid = null; show("loginGate", true); } });
 })();
+/* Als App installierbar: Offline-Speicher für den letzten Stand */
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>

@@ -46,3 +46,13 @@ Auf jedem weiteren Gerät nur noch anmelden. Die Anmeldung bleibt bestehen, bis 
 - **Sicherung**: Unter **Anpassen → Sicherung exportieren** bekommst du alle Daten als Text. Einmal im Halbjahr in einer Notiz ablegen.
 - **Gemeinsam genutzte Geräte**, etwa das Smartboard: nach der Stunde abmelden, wenn andere das Gerät nutzen.
 - **Keine Schülerdaten** in Einträge schreiben. Die Seite ist für Links und Titel gedacht.
+
+## Als App installieren
+
+Die Seite ist eine Web-App (manifest.webmanifest, sw.js, Ordner icons). Sie öffnet sich ohne Browserleiste und zeigt ohne Internet den zuletzt geladenen Stand.
+
+- iPad und iPhone: in Safari Teilen → „Zum Home-Bildschirm“
+- MacBook: in Safari Ablage → „Zum Dock hinzufügen“, in Chrome das Symbol „Installieren“ in der Adressleiste
+- In der App einmal neu anmelden, danach wird wie gewohnt synchronisiert
+
+Bei einer Änderung an sw.js die Versionsnummer in `CACHE` erhöhen.
